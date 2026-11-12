@@ -63,7 +63,7 @@ def calculate_gpa(subjects, scale=None):
 
     return round(total_points / total_credits, 2)
 
-def semester_summary(subjects, target=80, pending_score=80, scale=None):
+def semester_summary(subjects, target=81, pending_score=81, scale=None):
     from calculations.weighted_average import calculate_required_marks
 
     results = {}

@@ -43,6 +43,8 @@ The supplied specification defines grade points but does not provide percentage 
 
 ## Menus and workflow
 
+Default subject target: **81%**. Default target GPA: **9**. The initial pending-score projection is **81%**, which maps to A+ / 9 points. Saved custom settings and individual subject targets take precedence.
+
 The interface uses a compact title and four menus. Subject editing and longer input help sit in expandable sections. The footer credits Pranav Ramkumar.
 
 - **Subjects & marks**: load Semester 1, add or edit subjects, and enter assessment scores. Open a subject card to work on it. Scores accept percentages or earned/total marks: `18/20` and `90` both mean 90%. Decimal marks such as `14.5/20` work too. Fractions keep their original entry for editing and show the converted percentage after saving. Leave pending scores blank; 0 counts as completed. Assessment weights within a subject must total 100%.

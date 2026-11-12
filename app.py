@@ -74,20 +74,20 @@ def home():
             continue
         try:
             plans[subject["id"]] = assessment_plan(
-                subject["assessments"], subject.get("target", session.get("target", 80)),
-                session.get("pending_score", 80))
+                subject["assessments"], subject.get("target", session.get("target", 81)),
+                session.get("pending_score", 81))
         except ValueError as error:
             plans[subject["id"]] = {"error": str(error)}
     return render_template(
         "index.html",
         subjects=session.get("subjects", []),
         plans=plans,
-        target=session.get("target", 80),
+        target=session.get("target", 81),
         results=session.get("results", {}),
         summary=session.get("summary"),
         scale=session.get("scale", GRADING_SCALE),
-        pending_score=session.get("pending_score", 80),
-        target_gpa=session.get("target_gpa", 8),
+        pending_score=session.get("pending_score", 81),
+        target_gpa=session.get("target_gpa", 9),
     )
 
 
@@ -303,8 +303,8 @@ def calculate():
     invalidate_results()
     try:
         summary = semester_summary(
-            session.get("subjects", []), session.get("target", 80),
-            session.get("pending_score", 80), session.get("scale", GRADING_SCALE)
+            session.get("subjects", []), session.get("target", 81),
+            session.get("pending_score", 81), session.get("scale", GRADING_SCALE)
         )
     except ValueError as error:
         session["error"] = str(error)
@@ -363,8 +363,8 @@ def export():
         session["error"] = "Add subjects before exporting."
         return redirect(url_for("home"))
     try:
-        summary = semester_summary(subjects, session.get("target", 80),
-                                   session.get("pending_score", 80), session.get("scale", GRADING_SCALE))
+        summary = semester_summary(subjects, session.get("target", 81),
+                                   session.get("pending_score", 81), session.get("scale", GRADING_SCALE))
     except ValueError as error:
         session["error"] = str(error)
         return redirect(url_for("home"))
@@ -387,8 +387,8 @@ def export():
     writer.writerow(["GPA for fully graded subjects", summary["gpa"]])
     writer.writerow(["Projected semester GPA", summary["projected_gpa"]])
     writer.writerow(["Maximum possible GPA", summary["maximum_gpa"]])
-    writer.writerow(["Expected pending score (%)", session.get("pending_score", 80)])
-    writer.writerow(["Target GPA", session.get("target_gpa", 8)])
+    writer.writerow(["Expected pending score (%)", session.get("pending_score", 81)])
+    writer.writerow(["Target GPA", session.get("target_gpa", 9)])
     return Response(output.getvalue(), mimetype="text/csv",
                     headers={"Content-Disposition": "attachment; filename=gpa-results.csv"})
 

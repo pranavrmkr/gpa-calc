@@ -88,9 +88,9 @@
 
     <section id="targets" data-panel aria-labelledby="targets-heading">
         <div class="panel-heading"><h2 id="targets-heading">Target planner</h2></div>
-        <div class="card tip-card"><p>Other pending assessments are estimated at <strong>{{ pending_score }}%</strong>. <a href="#settings" data-tab="settings">Change in Settings</a></p>
-            <details class="input-help" id="planner-help"><summary>How estimates work</summary><p>Each row is a separate scenario. Use the required average for the same percentage across all pending assessments. Marks round up to two decimals; round up again for exams that award whole marks.</p></details>
-        </div>
+        <details class="input-help" id="planner-help"><summary>How estimates work</summary>
+            <p>Each assessment uses the expected pending score from Settings for the other unfinished assessments. Rows are separate scenarios. Use the required average for a shared score across all pending assessments.</p>
+        </details>
         {% for subject in subjects if subject.get('is_cgpa_counted', true) %}
         {% set plan = plans.get(subject.id) %}
         <article class="card" id="target-{{ subject.id }}">

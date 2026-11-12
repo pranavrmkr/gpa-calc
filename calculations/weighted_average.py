@@ -92,7 +92,7 @@ def calculate_required_marks(assessments, target):
         )
     }
 
-def assessment_plan(assessments, target, pending_score=80):
+def assessment_plan(assessments, target, pending_score=81):
     result = calculate_required_marks(assessments, target)
     completed = sum(a["weight"] * a["score"] / 100 for a in assessments if a["score"] is not None)
     pending = [a for a in assessments if a["score"] is None and a["weight"] > 0]
