@@ -1,7 +1,7 @@
 SCHEMAS = {
     "THEORY": [("CIA 1", 10), ("CIA 2", 10), ("Mid-Semester Exam", 30),
                ("End-Semester Exam", 50)],
-    "TCP": [("CIA 1 & CIA 2 (Combined)", 10), ("Mid-Semester Exam (Theory)", 20),
+    "TCP": [("CIA 1", 5), ("CIA 2", 5), ("Mid-Semester Exam (Theory)", 20),
             ("End-Semester Exam (Practical)", 30), ("End-Semester Exam (Theory)", 40)],
     "PRACTICAL": [("Internal Continuous Assessments", 80), ("End-Semester Exam", 20)],
     "EAA": [],
@@ -38,3 +38,29 @@ def add_semester_one(subjects):
         next_id += 1
         added += 1
     return subjects, added
+
+
+def split_tcp_cias(subjects):
+    from copy import deepcopy
+
+    subjects = deepcopy(subjects)
+    changed = False
+    copied_scores = False
+    for subject in subjects:
+        if subject.get("schema") != "TCP":
+            continue
+        assessments = subject["assessments"]
+        for index, assessment in enumerate(assessments):
+            if assessment["name"] != "CIA 1 & CIA 2 (Combined)":
+                continue
+            second = dict(assessment)
+            second["id"] = max(a["id"] for a in assessments) + 1
+            second["name"] = "CIA 2"
+            second["weight"] = assessment["weight"] / 2
+            assessment["name"] = "CIA 1"
+            assessment["weight"] = second["weight"]
+            assessments.insert(index + 1, second)
+            changed = True
+            copied_scores = copied_scores or assessment["score"] is not None
+            break
+    return subjects, changed, copied_scores

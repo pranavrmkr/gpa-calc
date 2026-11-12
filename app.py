@@ -5,7 +5,7 @@ import secrets
 from math import isfinite
 from pathlib import Path
 from storage import SQLiteSessions
-from semester_presets import add_semester_one
+from semester_presets import add_semester_one, split_tcp_cias
 from calculations.weighted_average import parse_score, assessment_plan
 
 from flask import Flask, render_template, request, redirect, url_for, session, abort, Response
@@ -35,6 +35,13 @@ def check_request():
         token = request.form.get("csrf_token", "")
         if not token or not secrets.compare_digest(token, session.get("csrf_token", "")):
             abort(400, description="This form expired. Go back to the calculator and try again.")
+    if request.endpoint != "static":
+        subjects, changed, copied_scores = split_tcp_cias(session.get("subjects", []))
+        if changed:
+            session["subjects"] = subjects
+            invalidate_results()
+            if copied_scores:
+                session["notice"] = "Combined CIA scores were copied to CIA 1 and CIA 2. Update them with your individual marks."
     arguments = request.view_args or {}
     if "subject_id" in arguments:
         subject = next((s for s in session.get("subjects", [])

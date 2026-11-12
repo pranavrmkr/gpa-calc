@@ -27,13 +27,15 @@ Click **+ Semester 1** near the top of the page to load the SNU Chennai B.Tech I
 |---|---|---|
 | Mathematics I | 4 | CIA 1 10%, CIA 2 10%, Mid-Semester 30%, End-Semester 50% |
 | Electrical and Electronics Essentials for IT | 2 | CIA 1 10%, CIA 2 10%, Mid-Semester 30%, End-Semester 50% |
-| Communicative English | 3 | Combined CIA 10%, Mid-Semester Theory 20%, End-Semester Practical 30%, End-Semester Theory 40% |
-| Computational Thinking and Problem Solving with Python | 3 | Combined CIA 10%, Mid-Semester Theory 20%, End-Semester Practical 30%, End-Semester Theory 40% |
-| Introduction to Web Programming | 3 | Combined CIA 10%, Mid-Semester Theory 20%, End-Semester Practical 30%, End-Semester Theory 40% |
+| Communicative English | 3 | CIA 1 5%, CIA 2 5%, Mid-Semester Theory 20%, End-Semester Practical 30%, End-Semester Theory 40% |
+| Computational Thinking and Problem Solving with Python | 3 | CIA 1 5%, CIA 2 5%, Mid-Semester Theory 20%, End-Semester Practical 30%, End-Semester Theory 40% |
+| Introduction to Web Programming | 3 | CIA 1 5%, CIA 2 5%, Mid-Semester Theory 20%, End-Semester Practical 30%, End-Semester Theory 40% |
 | Professional Ethics and Human Values | 2 | CIA 1 10%, CIA 2 10%, Mid-Semester 30%, End-Semester 50% |
 | Open-Source Tools and Prompt Engineering | 2 | Internal Continuous Assessments 80%, End-Semester 20% |
 | Introduction to ARVR | 2 | Internal Continuous Assessments 80%, End-Semester 20% |
 | Extra Academic Activity 1 | 1 | Pass / 10 points, excluded from GPA |
+
+TCP courses use separate CIA 1 and CIA 2 rows at 5% each. Existing combined CIA rows are split automatically; a saved combined score is copied to both rows to preserve its weighted contribution, with a notice to enter individual marks.
 
 The preset includes **21 GPA credits plus 1 non-CGPA EAA credit**. EAA has no weighted assessments and is marked Pass with 10 points according to the supplied specification. Its credit and points are excluded from final, projected, and maximum GPA; CSV downloads label it as excluded.
 

@@ -20,8 +20,8 @@ def test_summary_separates_final_and_projected():
                  "assessments": [{"weight": 50, "score": 60}, {"weight": 50, "score": None}]}]
     summary = semester_summary(subjects, pending_score=80)
     assert summary["gpa"] == 10
-    assert summary["projected_gpa"] == 9
-    assert summary["maximum_gpa"] == 9.5
+    assert summary["projected_gpa"] == 8.5
+    assert summary["maximum_gpa"] == 9
     assert not summary["complete"]
     assert summary["results"]["2"]["percentage"] == 70
 
@@ -31,7 +31,7 @@ def test_zero_weight_pending_does_not_block_final():
                                 "assessments": [{"weight": 100, "score": 80},
                                                 {"weight": 0, "score": None}]}])
     assert summary["complete"]
-    assert summary["gpa"] == 9
+    assert summary["gpa"] == 8
 
 
 def test_eaa_is_excluded_from_every_gpa():

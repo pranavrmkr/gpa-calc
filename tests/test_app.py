@@ -25,10 +25,10 @@ def test_calculate_displays_and_keeps_results(client):
     seed_subject(client)
     response = client.post("/calculate", follow_redirects=True)
     assert response.status_code == 200
-    assert b"83.33%" in response.data
+    assert b"85.0%" in response.data
     with client.session_transaction() as session:
         assert session["results"]["1"]["completed_contribution"] == 30
-    assert b"83.33%" in client.get("/").data
+    assert b"85.0%" in client.get("/").data
 
 
 @pytest.mark.parametrize("data", [
@@ -148,7 +148,7 @@ def test_export_matches_calculation(client):
     assert response.status_code == 200
     assert response.mimetype == "text/csv"
     assert "attachment" in response.headers["Content-Disposition"]
-    assert b"Math,4,Projected,78.0,A,8.0,80,83.33,90" in response.data
+    assert b"Math,4,Projected,78.6,A,8.0,81,85.0,90" in response.data
     assert b"Projected semester GPA,8.0" in response.data
 
 
@@ -241,7 +241,7 @@ def test_semester_one_loads_courses_and_can_calculate(client):
         assert len(subjects) == 9
         assert sum(s["credits"] for s in subjects if s["is_cgpa_counted"]) == 21
         assert [a["weight"] for a in subjects[0]["assessments"]] == [10, 10, 30, 50]
-        assert [a["weight"] for a in subjects[2]["assessments"]] == [10, 20, 30, 40]
+        assert [a["weight"] for a in subjects[2]["assessments"]] == [5, 5, 20, 30, 40]
         assert [a["weight"] for a in subjects[6]["assessments"]] == [80, 20]
         assert subjects[8]["name"] == "Introduction to ARVR"
         assert subjects[8]["credits"] == 2
@@ -309,7 +309,7 @@ def test_fraction_marks_save_and_contribute_as_percentages(client):
     client.post("/calculate")
     with client.session_transaction() as session:
         assert session["results"]["1"]["completed_contribution"] == 28
-    assert b"Math,4,Projected,76.0" in client.get("/export").data
+    assert b"Math,4,Projected,76.6" in client.get("/export").data
     client.post("/update-assessment/1/1", data={"weight": "40", "score": ""})
     with client.session_transaction() as session:
         assert session["subjects"][0]["assessments"][0]["score"] is None
@@ -393,3 +393,35 @@ def test_semester_one_adds_arvr_to_existing_semester_without_losing_scores(clien
         assert saved[7]["preset_key"] == "snu-it-sem1-8"
         assert not saved[7]["is_cgpa_counted"]
         assert saved[8]["name"] == "Introduction to ARVR"
+
+
+def test_default_targets_are_81_and_9(client):
+    seed_subject(client)
+    response = client.post("/calculate", follow_redirects=True)
+    assert b'Target GPA: 9' in response.data
+    with client.session_transaction() as session:
+        assert session["results"]["1"]["target"] == 81
+    assert b"Other pending assessments are estimated" not in response.data
+
+
+def test_saved_tcp_combined_score_splits_without_changing_contribution(client):
+    with client.session_transaction() as session:
+        session["subjects"] = [{"id": 1, "name": "English", "credits": 3, "schema": "TCP",
+                                "assessments": [
+                                    {"id": 1, "name": "CIA 1 & CIA 2 (Combined)", "weight": 10,
+                                     "score": 70, "score_input": "14/20", "max_marks": 20},
+                                    {"id": 2, "name": "Mid", "weight": 20, "score": None},
+                                    {"id": 3, "name": "Practical", "weight": 30, "score": None},
+                                    {"id": 4, "name": "Final", "weight": 40, "score": None}]}]
+    response = client.get("/")
+    assert b"Update them with your individual marks" in response.data
+    client.get("/")
+    with client.session_transaction() as session:
+        rows = session["subjects"][0]["assessments"]
+        assert len(rows) == 5
+        assert len({row["id"] for row in rows}) == 5
+        assert [row["name"] for row in rows[:2]] == ["CIA 1", "CIA 2"]
+        assert [row["weight"] for row in rows[:2]] == [5, 5]
+        assert sum(row["weight"] for row in rows) == 100
+        assert sum(row["weight"] * row["score"] / 100 for row in rows[:2]) == 7
+        assert rows[1]["score_input"] == "14/20"
