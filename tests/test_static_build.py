@@ -16,7 +16,7 @@ def test_build_static_outputs_deployable_netlify_bundle(tmp_path):
     js = (out / "js" / "static_app.js").read_text(encoding="utf-8")
 
     assert "SNU GPA Calculator" in index
-    for attr, path in [("href", "css/style.css"), ("src", "js/static_app.js")]:
+    for attr, path in [("href", "css/style.css"), ("src", "js/marks.js"), ("src", "js/static_app.js")]:
         version = hashlib.sha256((out / path).read_bytes()).hexdigest()[:12]
         assert f'{attr}="/{path}?v={version}"' in index
     assert ".assessment-form" in css

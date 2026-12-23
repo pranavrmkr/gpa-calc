@@ -2,7 +2,9 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const vm = require("node:vm");
-const source = readFileSync(require("node:path").join(__dirname, "../static/js/app.js"), "utf8");
+const source = ["marks.js", "app.js"].map(file =>
+    readFileSync(require("node:path").join(__dirname, "../static/js", file), "utf8")
+).join("\n");
 
 function environment({ error = null, fail = false, wait = null } = {}) {
     const events = {};
@@ -156,4 +158,39 @@ test("changing presets discards drafts and open cards even when IDs repeat", asy
     await env.submit();
     assert.equal(env.next.forms[1].elements[0].value, "70");
     assert.equal(env.next.detail.open, false);
+});
+
+test("calculation opens results and moves keyboard focus to the GPA heading", async () => {
+    const env = environment();
+    env.old.forms[0].getAttribute = () => "/calculate";
+    const heading = { focus() { env.document.activeElement = this; } };
+    const getElement = env.document.getElementById;
+    env.document.getElementById = id => id === "gpa-heading" ? heading : getElement(id);
+    await env.submit();
+    assert.equal(env.window.scrollY, 0);
+    assert.equal(env.document.activeElement, heading);
+    assert.equal(env.status.textContent, "GPA updated.");
+});
+
+test("a rejected autosave prevents calculation and opens the affected row", async () => {
+    const env = environment({ fail: true });
+    const form = env.old.forms[1];
+    const field = form.elements[0];
+    const feedback = { classList: { add() {} } };
+    form.checkValidity = () => true;
+    form.querySelector = selector => selector === ".score-percentage" ? feedback : field;
+    field.reportValidity = () => true;
+    field.scrollIntoView = () => {};
+    const query = env.document.querySelectorAll;
+    env.document.querySelectorAll = selector => selector.startsWith(".assessment-form") ? [form] : query(selector);
+    Object.assign(env.context, { URLSearchParams, clearTimeout });
+    env.old.forms[0].getAttribute = () => "/calculate";
+    env.old.detail.open = false;
+    await env.submit();
+    assert.equal(env.requests.length, 1);
+    assert.equal(env.replaced, false);
+    assert.equal(env.old.detail.open, true);
+    assert.equal(env.document.activeElement, field);
+    assert.equal(feedback.textContent, "Network unavailable");
+    assert.equal(env.old.panels.find(panel => !panel.hidden).id, "subjects");
 });

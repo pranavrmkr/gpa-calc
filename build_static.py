@@ -20,6 +20,8 @@ def build_static(output_dir: Path = DIST) -> Path:
     shutil.copy2(ROOT / "static" / "css" / "style.css", output_dir / "css" / "style.css")
     shutil.copy2(ROOT / "static" / "js" / "static_app.js", output_dir / "js" / "static_app.js")
 
+    shutil.copy2(ROOT / "static" / "js" / "marks.js", output_dir / "js" / "marks.js")
+
     def asset_url(path):
         version = hashlib.sha256((output_dir / path).read_bytes()).hexdigest()[:12]
         return f"/{path}?v={version}"
@@ -42,6 +44,7 @@ def build_static(output_dir: Path = DIST) -> Path:
     <title>SNU GPA Calculator</title>
     <link rel="stylesheet" href="{asset_url('css/style.css')}">
     <script>window.__GPA_DEFAULTS__ = {defaults_json};</script>
+    <script src="{asset_url('js/marks.js')}" defer></script>
     <script src="{asset_url('js/static_app.js')}" defer></script>
 </head>
 <body>

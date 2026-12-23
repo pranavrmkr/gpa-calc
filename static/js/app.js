@@ -52,6 +52,15 @@ window.addEventListener("hashchange", () => activateTab(location.hash.slice(1)))
 activateTab(location.hash.slice(1));
 
 let saving = false;
+const marks = assessmentEditor(async (form, data) => {
+    const response = await fetch(form.action, {
+        method: "POST", body: data, credentials: "same-origin", cache: "no-store",
+    });
+    const page = new DOMParser().parseFromString(await response.text(), "text/html");
+    const error = page.querySelector(".error-card")?.textContent.trim();
+    if (!response.ok || error) throw new Error(error || "Unable to save marks.");
+    return page;
+}, activateTab, () => saving);
 
 function showStatus(message, isError = false, form = null) {
     let status = document.getElementById("save-status");
@@ -93,6 +102,7 @@ function restoreDrafts(drafts) {
 
 document.addEventListener("input", event => {
     if (event.target.form) event.target.dataset.dirty = "true";
+    marks.edit(event.target);
 });
 
 document.addEventListener("submit", async event => {
@@ -101,10 +111,14 @@ document.addEventListener("submit", async event => {
     event.preventDefault();
     if (saving) return;
     saving = true;
+    const action = form.getAttribute("action");
+    if (!await marks.beforeSubmit(action)) {
+        saving = false;
+        return;
+    }
     const data = new FormData(form);
     const submitter = event.submitter;
     const operation = submitter?.textContent.trim() || "Save";
-    const action = form.getAttribute("action");
     const buttons = [...document.querySelectorAll("button")].map(button => [button, button.disabled]);
     const fields = [...form.elements].filter(field => field.tagName !== "BUTTON").map(field => [field, field.disabled]);
     for (const [button] of buttons) button.disabled = true;
@@ -142,6 +156,11 @@ document.addEventListener("submit", async event => {
         if (!error && action.startsWith("/subject-target/")) {
             const breakdown = document.getElementById("breakdown-" + action.split("/").pop());
             if (breakdown) breakdown.open = true;
+        }
+        if (action === "/calculate" && !error) {
+            marks.showGpa();
+            showStatus("GPA updated.");
+            return;
         }
         activateTab(activeTab);
         const updatedForm = [...document.forms].find(item => item.getAttribute("action") === focusAction);

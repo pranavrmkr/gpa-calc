@@ -67,17 +67,17 @@ Default subject target: **81%**. Default target GPA: **9**. The initial pending-
 The calculator has three tabs. Open a subject in **Subjects & marks** to see its target planner and assessments. Select **How it works** or **How to enter marks** for help.
 
 - **Subjects & marks**: load a semester preset, add or edit subjects, and enter assessment scores. Open a subject card to work on it. Scores accept percentages or earned/total marks: `18/20` and `90` both mean 90%. Decimal marks such as `14.5/20` work too. Fractions keep their original entry for editing and show the converted percentage after saving. Leave pending scores blank; 0 counts as completed. Assessment weights within a subject must total 100%.
-  - Enter a **Final target (%)** and choose **Update target** to see the required weighted average and open the assessment breakdown. Clear the field and update to restore the default from Settings. The plan uses saved marks and updates when you save an assessment. Targets also apply to GPA results and CSV exports.
+  - Enter a **Final target (%)** and choose **Update target** to see the required weighted average and open the assessment breakdown. Clear the field and update to restore the default from Settings. The plan updates automatically after each valid assessment edit. Targets also apply to GPA results and CSV exports.
 - **GPA calculator**: choose **Calculate GPA** after saving your marks to see actual and projected GPA and subject grades. **Download CSV** exports the results.
 - **Settings**: set the default subject target, expected score on pending assessments, target semester GPA, and grade bands. Clear saved data here when you want a fresh semester.
 
 With JavaScript enabled, forms save and delete in place without a page reload. The current menu, open subject cards, scroll position, and unsaved edits in other forms are kept. A status message confirms saves or explains errors. Duplicate submissions are blocked while a request is running. Validation errors keep the submitted draft editable. Without JavaScript, all sections remain available and forms use normal page navigation.
 
-Save every form before calculating; unsaved input is not included. Changes invalidate previous GPA results, so use **Calculate GPA** again after edits. **Clear All Data** removes saved work and unsaved drafts; export anything you need first.
+With JavaScript enabled, assessment names, weights, scores and totals save automatically. Choose **Proceed to calculate GPA** below the last subject to finish pending saves and open the results. Invalid marks keep you on the assessment that needs attention. Changes to subject details, targets and settings still use their own buttons. Without JavaScript in Flask, use **Update marks** on each edited row. Changes invalidate previous GPA results, so use **Calculate GPA** again after edits. **Clear All Data** removes saved work and unsaved drafts; export anything you need first.
 
 ## Marks needed in an assessment
 
-In **Subjects & marks**, enter an optional **Total marks** for a pending assessment, such as 20 or 50, then save the row. An entry such as `14/20` also records the total automatically. Enter 15 in **Score or marks** and 20 in **Total marks** to save 75%. Leave the total blank to enter a percentage. A fraction supplies its own total. For older entries saved as percentages with a separate total, check the values before saving again.
+In **Subjects & marks**, enter an optional **Total marks** for a pending assessment, such as 20 or 50. An entry such as `14/20` also records the total automatically. Enter 15 in **Score or marks** and 20 in **Total marks** to save 75%. Leave the total blank to enter a percentage. A fraction supplies its own total. For older entries saved as percentages with a separate total, check the values before saving again.
 
 Inside each graded subject, the **Target planner** shows the required average across its pending assessments, plus the required percentage and marks for each individual pending assessment. For example, a required 70% on an assessment out of 20 is shown as `14 / 20`.
 
@@ -162,6 +162,7 @@ templates/index.html         Calculator page
 templates/error.html         Request error page
 static/css/style.css         Responsive styles
 static/js/app.js             Menus and in-place form updates
+static/js/marks.js           Shared assessment autosave and GPA navigation
 static/js/static_app.js      Client-side calculator engine for static Netlify hosting
 tests/ui.test.cjs            JavaScript interaction checks with a simulated DOM
 tests/static_app.test.cjs    Client-side calculator, CSV, and storage tests

@@ -8,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SNU GPA Calculator</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/marks.js') }}" defer></script>
     <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
 </head>
 <body>
@@ -86,7 +87,7 @@
                             <summary>How it works</summary>
                             <div class="bubble">
                                 <p>Enter the final percentage you want for this subject and choose <strong>Update target</strong>. Clear the field and update to use the default of {{ target }}%.</p>
-                                <p>Save each score below. The planner uses the remaining assessment weights to show the average you need. Open the breakdown to check one exam at a time.</p>
+                                <p>Enter each score below. Marks save automatically. The planner uses the remaining assessment weights to show the average you need. Open the breakdown to check one exam at a time.</p>
                             </div>
                         </details>
                     </div>
@@ -94,7 +95,8 @@
                         <label>Final target (%)<input type="number" inputmode="decimal" name="target" min="0" max="100" step="0.01" value="{{ subject.get('target', '') }}" placeholder="Default {{ target }}%"></label>
                         <button class="primary-button" aria-label="Update target for {{ subject.name }}">Update target</button>
                     </form>
-                    <p class="draft-note" role="status">This plan uses saved values. Save your edits to refresh it.</p>
+                    <p class="draft-note" role="status">This plan uses the last saved scores and target.</p>
+                    <div class="plan-output">
                     {% if plan.error %}<p class="muted">{{ plan.error }}</p>
                     {% else %}
                     {% if plan.status == 'achieved' %}<p class="success-text">You’ve reached your {{ plan.target }}% target.</p>
@@ -113,18 +115,19 @@
                         {% else %}<p>No pending assessments with a positive weight.</p>{% endif %}
                     </details>
                     {% endif %}
+                    </div>
                 </section>
                 <div class="help-heading marks-heading">
                     <h3>Assessments</h3>
                     <details class="hint" id="marks-help-{{ subject.id }}">
                         <summary>How to enter marks</summary>
                         <div class="bubble">
-                            <p>For <strong>15 out of 20</strong>, enter <strong>15</strong> in Score or marks and <strong>20</strong> in Total marks. You can also type <strong>15/20</strong>. Save the row to see 75%.</p>
-                            <p>For a percentage, leave Total marks blank. For a pending exam, save only its total to see the marks you need. A score of zero counts as completed.</p>
+                            <p>For <strong>15 out of 20</strong>, enter <strong>15</strong> in Score or marks and <strong>20</strong> in Total marks. You can also type <strong>15/20</strong>. Both entries give you 75%.</p>
+                            <p>For a percentage, leave Total marks blank. For a pending exam, enter only its total to see the marks you need. A score of zero counts as completed.</p>
                         </div>
                     </details>
                 </div>
-                <p class="muted">Total weight: {{ subject.assessments | sum(attribute='weight') | round(2) }}% / 100%</p>
+                <p class="muted weight-total">Marks save automatically. Total weight: {{ subject.assessments | sum(attribute='weight') | round(2) }}% / 100%</p>
                 {% for assessment in subject.assessments %}
                 <div class="assessment-row" role="group" aria-label="{{ assessment.name }} in {{ subject.name }}" id="assessment-{{ subject.id }}-{{ assessment.id }}">
                     <form action="{{ url_for('update_assessment', subject_id=subject.id, assessment_id=assessment.id) }}" method="POST" class="assessment-form">{{ csrf() }}
@@ -132,8 +135,8 @@
                         <label>Weight %<input type="number" inputmode="decimal" name="weight" min="0" max="100" step="0.01" value="{{ assessment.weight }}" required></label>
                         <label>Score or marks<input type="text" name="score" inputmode="decimal" autocomplete="off" placeholder="15 or 15/20" value="{{ assessment.get('score_input', assessment.score if assessment.score is not none else '') }}"></label>
                         <label>Total marks<input type="number" inputmode="decimal" name="max_marks" min="0.01" step="any" placeholder="e.g. 20" value="{{ assessment.get('max_marks') if assessment.get('max_marks') is not none else '' }}"></label>
-                        <button class="secondary-button" aria-label="Save {{ assessment.name }} in {{ subject.name }}">Save</button>
-                        {% if assessment.score is not none %}<span class="score-percentage">Score {{ assessment.score | round(2) }}%</span>{% endif %}
+                        <noscript><button class="secondary-button">Update marks</button></noscript>
+                        <span class="score-percentage" role="status">{% if assessment.score is not none %}Score {{ assessment.score | round(2) }}%{% endif %}</span>
                     </form>
                     <form action="{{ url_for('delete_assessment', subject_id=subject.id, assessment_id=assessment.id) }}" method="POST">{{ csrf() }}<button class="delete-button" aria-label="Delete {{ assessment.name }} in {{ subject.name }}">Delete</button></form>
                 </div>
@@ -145,10 +148,11 @@
             {% endif %}
         </details>
         {% else %}<div class="empty-state">Add a semester or create a subject to get started.</div>{% endfor %}
+        {% if subjects %}<form action="/calculate" method="POST" class="proceed">{{ csrf() }}<button class="primary-button">Proceed to calculate GPA</button></form>{% endif %}
     </section>
 
     <section id="gpa" data-panel aria-labelledby="gpa-heading">
-        <div class="panel-heading"><h2 id="gpa-heading">GPA calculator</h2>
+        <div class="panel-heading"><h2 id="gpa-heading" tabindex="-1">GPA calculator</h2>
         {% if subjects %}<form action="{{ url_for('calculate') }}" method="POST">{{ csrf() }}<button class="primary-button">Calculate GPA</button></form>{% endif %}</div>
         {% if summary and results %}
             <section class="card results-card">
@@ -173,7 +177,7 @@
                 {% if result.status == 'possible' %}<p>Required average on remaining assessments: <strong>{{ result.required_marks }}%</strong></p>
                 {% elif result.status == 'achieved' %}<p>Target already achieved.</p>{% else %}<p>Target is mathematically unreachable.</p>{% endif %}{% endif %}</article>
             {% endif %}{% endfor %}</div>
-        {% else %}<div class="empty-state">Save your marks, then choose Calculate GPA. Each subject's weights must total 100%.</div>{% endif %}
+        {% else %}<div class="empty-state">Enter your marks, then choose Calculate GPA. Each subject's weights must total 100%.</div>{% endif %}
     </section>
 
     <section id="settings" data-panel aria-labelledby="settings-heading">

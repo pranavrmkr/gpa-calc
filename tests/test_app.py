@@ -522,7 +522,8 @@ def test_it_picker_matches_original_and_preserves_shortcut_scores(client):
 def test_accessible_assessment_controls_and_planner_link(client):
     seed_subject(client)
     html = client.get("/").get_data(as_text=True)
-    assert 'aria-label="Save Final in Math"' in html
+    assert "Proceed to calculate GPA" in html
+    assert ">Save</button>" not in html
     assert 'aria-label="Delete Final in Math"' in html
     assert 'name="score" inputmode="decimal"' in html
     assert 'data-total-for="assessment-1-2"' in html

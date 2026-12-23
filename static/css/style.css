@@ -123,9 +123,9 @@ input, select, textarea, button { min-width: 0; max-width: 100%; }
     .assessment-form label.grow { grid-column: span 4; }
     .assessment-form label:nth-of-type(2) { grid-column: span 2; }
     .assessment-row input { min-width: 0; padding-inline: 9px; }
-    .assessment-row .secondary-button { background: var(--primary); color: white; }
+    .assessment-form noscript { grid-column: 1 / 4; }
     .assessment-row > form:last-child { grid-row: 3; grid-column: 4 / -1; }
-    .score-percentage { grid-column: 1 / -1; font-size: 1rem; }
+    .score-percentage { grid-column: 1 / 4; font-size: .9375rem; }
     .gpa-grid, .result-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .gpa-metric { margin: 0; padding: 10px 12px; }
     table { table-layout: fixed; }
@@ -221,4 +221,12 @@ td a[data-total-for] { display: inline-flex; align-items: center; min-height: 44
 @media (max-width: 355px) {
     .goal-form { grid-template-columns: minmax(0, 1fr); }
     .menu a { font-size: .75rem; }
+}
+
+.proceed { align-items: end; margin-top: 24px; }
+.proceed button { align-self: end; min-height: 48px; padding-inline: 24px; font-size: 1rem; }
+.score-percentage.inline-error { color: #a32c36; flex-basis: 100%; }
+@media (max-width: 760px) {
+    .proceed button { width: 100%; }
+    .score-percentage.inline-error { grid-column: 1 / -1; grid-row: 4; }
 }

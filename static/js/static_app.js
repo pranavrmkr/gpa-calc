@@ -754,7 +754,7 @@
                             <summary>How it works</summary>
                             <div class="bubble">
                                 <p>Enter the final percentage you want for this subject and choose <strong>Update target</strong>. Clear the field and update to use the default of ${target}%.</p>
-                                <p>Save each score below. The planner uses the remaining assessment weights to show the average you need. Open the breakdown to check one exam at a time.</p>
+                                <p>Enter each score below. Marks save automatically. The planner uses the remaining assessment weights to show the average you need. Open the breakdown to check one exam at a time.</p>
                             </div>
                         </details>
                     </div>
@@ -762,9 +762,10 @@
                         <label>Final target (%)<input type="number" inputmode="decimal" name="target" min="0" max="100" step="0.01" value="${escapeHtml(subject.target ?? "")}" placeholder="Default ${target}%"></label>
                         <button class="primary-button" aria-label="Update target for ${escapeHtml(subject.name)}">Update target</button>
                     </form>
-                    <p class="draft-note" role="status">This plan uses saved values. Save your edits to refresh it.</p>`;
+                    <p class="draft-note" role="status">This plan uses the last saved scores and target.</p>
+                    <div class="plan-output">`;
             if (plan.error) {
-                return `${header}<p class="muted">${escapeHtml(plan.error)}</p></section>`;
+                return `${header}<p class="muted">${escapeHtml(plan.error)}</p></div></section>`;
             }
             const status = plan.status === "achieved"
                 ? `<p class="success-text">You’ve reached your ${plan.target}% target.</p>`
@@ -797,6 +798,7 @@
                         ${plan.assessments.length > 1 ? `<p class="muted">Each row assumes you score ${pendingScore}% on every other pending assessment. Change that estimate in Settings.</p>` : ""}
                         ${tableHtml}
                     </details>
+                    </div>
                 </section>`;
         }
 
@@ -821,7 +823,7 @@
                                                   : "";
                                           const pctHtml =
                                               assessment.score !== null && assessment.score !== undefined
-                                                  ? `<span class="score-percentage">Score ${round2(assessment.score)}%</span>`
+                                                  ? `Score ${round2(assessment.score)}%`
                                                   : "";
                                           return `
                 <div class="assessment-row" role="group" aria-label="${escapeHtml(assessment.name)} in ${escapeHtml(subject.name)}" id="assessment-${subject.id}-${assessment.id}">
@@ -830,8 +832,7 @@
                         <label>Weight %<input type="number" inputmode="decimal" name="weight" min="0" max="100" step="0.01" value="${escapeHtml(assessment.weight)}" required></label>
                         <label>Score or marks<input type="text" name="score" inputmode="decimal" autocomplete="off" placeholder="15 or 15/20" value="${escapeHtml(scoreVal)}"></label>
                         <label>Total marks<input type="number" inputmode="decimal" name="max_marks" min="0.01" step="any" placeholder="e.g. 20" value="${escapeHtml(maxMarksVal)}"></label>
-                        <button class="secondary-button" aria-label="Save ${escapeHtml(assessment.name)} in ${escapeHtml(subject.name)}">Save</button>
-                        ${pctHtml}
+                        <span class="score-percentage" role="status">${pctHtml}</span>
                     </form>
                     <form action="/delete-assessment/${subject.id}/${assessment.id}" method="POST"><button class="delete-button" aria-label="Delete ${escapeHtml(assessment.name)} in ${escapeHtml(subject.name)}">Delete</button></form>
                 </div>`;
@@ -865,12 +866,12 @@
                     <details class="hint" id="marks-help-${subject.id}">
                         <summary>How to enter marks</summary>
                         <div class="bubble">
-                            <p>For <strong>15 out of 20</strong>, enter <strong>15</strong> in Score or marks and <strong>20</strong> in Total marks. You can also type <strong>15/20</strong>. Save the row to see 75%.</p>
-                            <p>For a percentage, leave Total marks blank. For a pending exam, save only its total to see the marks you need. A score of zero counts as completed.</p>
+                            <p>For <strong>15 out of 20</strong>, enter <strong>15</strong> in Score or marks and <strong>20</strong> in Total marks. You can also type <strong>15/20</strong>. Both entries give you 75%.</p>
+                            <p>For a percentage, leave Total marks blank. For a pending exam, enter only its total to see the marks you need. A score of zero counts as completed.</p>
                         </div>
                     </details>
                 </div>
-                <p class="muted">Total weight: ${totalWeight}% / 100%</p>` : ""}
+                <p class="muted weight-total">Marks save automatically. Total weight: ${totalWeight}% / 100%</p>` : ""}
             ${assessmentsHtml}
         </details>`;
                   })
@@ -930,7 +931,7 @@
             <div class="result-grid">${resultItemsHtml}</div>`;
         } else {
             gpaContentHtml =
-                '<div class="empty-state">Save your marks, then choose Calculate GPA. Each subject\'s weights must total 100%.</div>';
+                '<div class="empty-state">Enter your marks, then choose Calculate GPA. Each subject\'s weights must total 100%.</div>';
         }
 
         const scaleText = scale.map(([min, grade, pts]) => `${min}, ${grade}, ${pts}`).join("\n") + "\n";
@@ -983,10 +984,11 @@
             </form>
         </details>
         ${subjectCardsHtml}
+        ${subjects.length ? '<form action="/calculate" method="POST" class="proceed"><button class="primary-button">Proceed to calculate GPA</button></form>' : ""}
     </section>
 
     <section id="gpa" data-panel aria-labelledby="gpa-heading">
-        <div class="panel-heading"><h2 id="gpa-heading">GPA calculator</h2>
+        <div class="panel-heading"><h2 id="gpa-heading" tabindex="-1">GPA calculator</h2>
         ${subjects.length ? '<form action="/calculate" method="POST"><button class="primary-button">Calculate GPA</button></form>' : ""}</div>
         ${gpaContentHtml}
     </section>
@@ -1044,8 +1046,9 @@
             delete persistable.error;
             delete persistable.notice;
             storage.setItem(STORAGE_KEY, JSON.stringify(persistable));
+            return true;
         } catch {
-            // Ignore quota/storage errors in restricted contexts.
+            return false;
         }
     }
 
@@ -1189,10 +1192,19 @@
 
         document.addEventListener("input", event => {
             if (event.target.form) event.target.dataset.dirty = "true";
+            marks.edit(event.target);
         });
 
         let saving = false;
-        document.addEventListener("submit", event => {
+        const marks = assessmentEditor((form, data) => {
+            const outcome = applyAction(appState, form.getAttribute("action"), data);
+            if (outcome.isError) throw new Error(outcome.statusMessage);
+            if (!saveState(window.localStorage, outcome.state)) throw new Error("Could not save in this browser.");
+            appState = outcome.state;
+            return new DOMParser().parseFromString(renderCalculatorHtml(appState), "text/html");
+        }, activateTab, () => saving);
+
+        document.addEventListener("submit", async event => {
             const form = event.target;
             if (form.method.toLowerCase() !== "post" || !form.closest("#calculator")) return;
             event.preventDefault();
@@ -1201,6 +1213,7 @@
 
             try {
                 const action = form.getAttribute("action");
+                if (!await marks.beforeSubmit(action)) return;
                 const data = new FormData(form);
                 const activeTab = document.querySelector(".menu [aria-selected='true']")?.dataset.tab || "subjects";
                 const details = new Map(
@@ -1234,6 +1247,11 @@
                     if (breakdown) breakdown.open = true;
                 }
 
+                if (action === "/calculate" && !outcome.isError) {
+                    marks.showGpa();
+                    showStatus(outcome.statusMessage);
+                    return;
+                }
                 const updatedForm = [...document.forms].find(item => item.getAttribute("action") === focusAction);
                 const focusTarget = focusedName
                     ? updatedForm?.elements.namedItem(focusedName)

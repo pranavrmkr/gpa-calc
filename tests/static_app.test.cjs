@@ -218,7 +218,8 @@ test("loading revised IT presets replaces old PDF rows and keeps original shortc
 test("assessment controls and planner shortcuts identify the subject and row", () => {
     const state = app.applyAction(app.createInitialState(), "/semester-1", makeFormData({})).state;
     const html = app.renderCalculatorHtml(state);
-    assert.match(html, /aria-label="Save CIA 1 in Mathematics I"/);
+    assert.match(html, /Proceed to calculate GPA/);
+    assert.ok(!html.includes(">Save</button>"));
     assert.match(html, /aria-label="Delete CIA 1 in Mathematics I"/);
     assert.match(html, /name="score" inputmode="decimal"/);
     assert.match(html, /data-total-for="assessment-1-1" aria-label="Add total marks for CIA 1 in Mathematics I"/);
