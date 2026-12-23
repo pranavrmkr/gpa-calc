@@ -1,0 +1,1291 @@
+{
+  "aids25": {
+    "label": "AI & Data Science (curriculum only) · 2025",
+    "source": "AI Data Science R2025 curriculum.pdf",
+    "semesters": [
+      [
+        ["Communicative English", 3, "THEORY"],
+        ["Mathematics I", 4, "THEORY"],
+        ["Problem Solving and Programming in C + LAB", 4, "TCP"],
+        ["Digital Design + Lab", 3, "TCP"],
+        ["Foundations of Data Science and Visualization + LAB (Python)", 4, "TCP"],
+        ["Computer Organization and Architecture", 3, "THEORY"],
+        ["Extra Academic Activity 1", 1, "EAA"]
+      ],
+      [
+        ["English for Engineers", 3, "THEORY"],
+        ["Mathematics II", 3, "THEORY"],
+        ["Data Structures + Lab", 4, "TCP"],
+        ["Engineering Physics", 3, "THEORY"],
+        ["Object Oriented Programming + Lab", 3, "TCP"],
+        ["Discrete Mathematics", 3, "THEORY"],
+        ["Engineering Physics Lab", 2, "PRACTICAL"],
+        ["Tools for Data Visualization", 2, "TCP"],
+        ["Extra Academic Activity 2", 1, "EAA"]
+      ],
+      [
+        ["Design and Analysis of Algorithms + Lab", 4, "TCP"],
+        ["Foundation of Artificial Intelligence + Lab", 4, "TCP"],
+        ["Theory of Computation", 3, "THEORY"],
+        ["Operating Systems + Lab", 3, "TCP"],
+        ["Linear Algebra for Computer Technologists", 3, "THEORY"],
+        ["JAVA Programming", 2, "THEORY"],
+        ["Environmental Science and Engineering", 2, "THEORY"],
+        ["JAVA Programming LAB", 2, "TCP"]
+      ],
+      [
+        ["Computer Networks + LAB", 3, "TCP"],
+        ["Database Management Systems + LAB", 3, "TCP"],
+        ["Machine Learning Techniques + Lab", 4, "TCP"],
+        ["Data Mining and Warehousing + Lab", 3, "TCP"],
+        ["Full Stack Web Technologies", 2, "THEORY"],
+        ["Full Stack Web Technologies LAB", 2, "TCP"],
+        ["Mini Project", 2, "TCP"]
+      ],
+      [
+        ["Data Preprocessing + Lab", 4, "TCP"],
+        ["Deep Learning + Lab", 4, "TCP"],
+        ["Predictive Analytics", 3, "TCP"],
+        ["MINOR STREAM COURSE 1", 3, "THEORY"],
+        ["MINOR STREAM COURSE 2", 3, "THEORY"],
+        ["Ability Enhancement Course Basket", 3, "THEORY"],
+        ["Tools for Big Data Analytics", 1, "PRACTICAL"]
+      ],
+      [
+        ["Natural Language Processing + Lab", 4, "TCP"],
+        ["Reinforcement Learning + Lab", 4, "TCP"],
+        ["Software Engineering", 3, "THEORY"],
+        ["MINOR STREAM COURSE 3", 3, "THEORY"],
+        ["MINOR STREAM BASKET 1", 3, "THEORY"],
+        ["Capstone Project Phase 1", 4, "PRACTICAL"],
+        ["Industrial Training/Internship", 1, "PRACTICAL"]
+      ],
+      [
+        ["Graph Machine Learning + Lab", 4, "TCP"],
+        ["AI Ethics, Safety and Explainability", 3, "THEORY"],
+        ["Compiler Design", 3, "THEORY"],
+        ["MINOR STREAM BASKET 2", 3, "THEORY"],
+        ["MINOR STREAM BASKET 3", 2, "THEORY"],
+        ["Capstone Project Phase 2", 6, "PRACTICAL"]
+      ],
+      [
+        ["Professional Ethics and Human Values", 2, "THEORY"],
+        ["Value Added Course Basket", 2, "THEORY"],
+        ["MINOR STREAM BASKET 4", 2, "THEORY"],
+        ["Capstone Project Phase 3", 2, "PRACTICAL"]
+      ]
+    ]
+  },
+  "aids25-syllabus": {
+    "label": "AI & Data Science (with syllabus) · 2025",
+    "source": "AI Data Science 2025.pdf",
+    "semesters": [
+      [
+        ["Communicative English", 3, "THEORY"],
+        ["Mathematics I", 4, "THEORY"],
+        ["Engineering Physics", 3, "THEORY"],
+        ["Engineering Physics Lab", 2, "PRACTICAL"],
+        ["Problem Solving and Programming in C", 4, "TCP"],
+        ["Foundations of Data Science and Visualization + LAB (Python)", 4, "TCP"],
+        ["Digital Design + Lab", 3, "TCP"],
+        ["Extra Academic Activity 1", 1, "EAA"]
+      ],
+      [
+        ["Technical Writing", 3, "THEORY"],
+        ["Mathematics II", 3, "THEORY"],
+        ["Data Structures + Lab", 4, "TCP"],
+        ["Computer Organization and Architecture", 3, "THEORY"],
+        ["Object Oriented Programming + Lab (C++ based)", 3, "TCP"],
+        ["Discrete Mathematics", 3, "THEORY"],
+        ["Tools for Data Visualization (PowerBI, Tableau)", 2, "TCP"],
+        ["Extra Academic Activity 2", 1, "EAA"]
+      ],
+      [
+        ["Design and Analysis of Algorithms + LAB", 4, "TCP"],
+        ["Foundation of Artificial Intelligence + LAB", 4, "TCP"],
+        ["Theory of Computation", 3, "THEORY"],
+        ["Operating Systems + LAB", 3, "TCP"],
+        ["Linear Algebra for Computer Technologists", 3, "THEORY"],
+        ["JAVA Programming", 2, "THEORY"],
+        ["Environmental Science and Engineering", 2, "THEORY"],
+        ["Engineering Graphics", 1, "PRACTICAL"],
+        ["JAVA Programming LAB", 2, "TCP"]
+      ],
+      [
+        ["Computer Networks + LAB", 3, "TCP"],
+        ["Database Management Systems + LAB", 3, "TCP"],
+        ["MACHINE LEARNING TECHNIQUES + LAB", 4, "TCP"],
+        ["DATA MINING AND WAREHOUSING + LAB", 3, "TCP"],
+        ["Full Stack Web Technologies", 2, "THEORY"],
+        ["Engineering Practices Workshop", 1, "PRACTICAL"],
+        ["Full Stack Web Technologies LAB", 2, "TCP"],
+        ["Mini Project", 2, "TCP"]
+      ],
+      [
+        ["DATA PREPROCESSING (SIGNAL AND IMAGE) + LAB", 4, "TCP"],
+        ["DEEP LEARNING + LAB", 4, "TCP"],
+        ["PREDICTIVE ANALYTICS", 3, "TCP"],
+        ["MINOR STREAM COURSE 1", 3, "THEORY"],
+        ["MINOR STREAM COURSE 2", 3, "THEORY"],
+        ["Ability Enhancement Course Basket", 2, "THEORY"],
+        ["Tools for Big Data Analytics", 1, "PRACTICAL"]
+      ],
+      [
+        ["NATURAL LANGUAGE PROCESSING + LAB", 4, "TCP"],
+        ["REINFORCEMENT LEARNING + LAB", 4, "TCP"],
+        ["Software Engineering", 3, "THEORY"],
+        ["MINOR STREAM COURSE 3", 3, "THEORY"],
+        ["MINOR STREAM BASKET 1", 3, "THEORY"],
+        ["Capstone Project (Phase 1 – Ideation and Literature Review)", 4, "PRACTICAL"],
+        ["Industrial Training/Internship", 4, "PRACTICAL"]
+      ],
+      [
+        ["GRAPH MACHINE LEARNING + LAB", 4, "TCP"],
+        ["AI ETHICS, SAFETY AND EXPLAINABILITY", 3, "THEORY"],
+        ["Compiler Design", 3, "THEORY"],
+        ["MINOR STREAM BASKET 2", 3, "THEORY"],
+        ["MINOR STREAM BASKET 3", 2, "THEORY"],
+        ["Capstone Project (Phase 2 – Prototype/Publication)", 6, "PRACTICAL"]
+      ],
+      [
+        ["Professional Ethics and Human Values", 2, "THEORY"],
+        ["Value Added Course Basket", 2, "THEORY"],
+        ["MINOR STREAM BASKET 4", 2, "THEORY"],
+        ["Capstone Project (Phase 3 – Report Writing)", 2, "PRACTICAL"]
+      ]
+    ]
+  },
+  "bme25": {
+    "label": "Biomedical Engineering · 2025",
+    "source": "Biomedical Engineering 2025.pdf",
+    "semesters": [
+      [
+        ["Matrices and Calculus", 4, "THEORY"],
+        ["Electric Circuit Theory", 3, "THEORY"],
+        ["Communicative English", 3, "TCP"],
+        ["Physiology for Engineers", 3, "THEORY"],
+        ["Principles of Electronic Devices and Circuits", 3, "THEORY"],
+        ["Professional Ethics and Human Values", 2, "THEORY"],
+        ["Programming in Python for Data Science", 2, "TCP"],
+        ["Electronic Devices and Circuits Laboratory", 2, "PRACTICAL"],
+        ["Extra Academic Activity 1", 1, "EAA"]
+      ],
+      [
+        ["Differential Equations and Complex Functions", 3, "THEORY"],
+        ["Technical Writing", 3, "TCP"],
+        ["Engineering Physics", 4, "TCP"],
+        ["Environmental Science", 2, "THEORY"],
+        ["Analog and Digital Integrated Circuits", 5, "TCP"],
+        ["Biochemistry and Microbiology", 3, "THEORY"],
+        ["Bioscience and Physiology Laboratory", 2, "PRACTICAL"],
+        ["Extra Academic Activity 2", 1, "EAA"]
+      ],
+      [
+        ["Transforms and Random Processes", 3, "THEORY"],
+        ["Digital Signal Processing", 3, "THEORY"],
+        ["Medical Physics", 2, "THEORY"],
+        ["Physiological Sensors & Measurement", 2, "THEORY"],
+        ["Design Thinking, Innovation, and Entrepreneurship", 3, "TCP"],
+        ["Biomedical Instrumentation", 3, "THEORY"],
+        ["Interactive Engineering graphics", 1, "PRACTICAL"],
+        ["Digital Signal Processing Laboratory", 1, "PRACTICAL"],
+        ["Biomedical Instrumentation Laboratory", 2, "PRACTICAL"],
+        ["Physiological Sensors & Measurement Laboratory", 2, "PRACTICAL"]
+      ],
+      [
+        ["Biomechanics", 3, "THEORY"],
+        ["Diagnostic and Therapeutic Equipment", 3, "THEORY"],
+        ["Medical Device Design and Regulatory Compliance", 2, "THEORY"],
+        ["Medical Imaging Techniques", 3, "THEORY"],
+        ["Biomaterials", 3, "THEORY"],
+        ["Biocontrol Systems", 3, "THEORY"],
+        ["Engineering Practices Lab", 1, "PRACTICAL"],
+        ["Biomechanics & Biomaterials Laboratory", 1, "PRACTICAL"],
+        ["Diagnostic and Therapeutic Technologies Laboratory", 2, "PRACTICAL"]
+      ],
+      [
+        ["Medical Robotics", 3, "TCP"],
+        ["Embedded Systems and Programming", 4, "TCP"],
+        ["Medical Image Processing", 4, "TCP"],
+        ["AI in Healthcare", 3, "THEORY"],
+        ["Object Oriented Programming and Java", 3, "TCP"],
+        ["Biophotonics", 3, "THEORY"]
+      ],
+      [
+        ["Wearable Devices and Computing", 3, "THEORY"],
+        ["Medical Data Analytics", 4, "TCP"],
+        ["Brain Computer Interface", 4, "TCP"],
+        ["Rehabilitation Engineering", 2, "THEORY"],
+        ["Program Minor 1", 3, "THEORY"],
+        ["Program Minor 2", 3, "THEORY"],
+        ["Capstone Project Phase 1", 4, "PRACTICAL"]
+      ],
+      [
+        ["Tissue Engineering", 4, "TCP"],
+        ["Internet of Medical Things (IoMT)", 3, "THEORY"],
+        ["Program Minor 3", 3, "THEORY"],
+        ["Program Minor 4", 3, "THEORY"],
+        ["Program Minor 5", 2, "THEORY"],
+        ["Ability Enhancement Course", 2, "THEORY"],
+        ["Capstone Project Phase 2", 6, "PRACTICAL"],
+        ["Internship", 2, "PRACTICAL"]
+      ],
+      [
+        ["Program Minor 6", 2, "THEORY"],
+        ["Program Minor 7", 3, "THEORY"],
+        ["Capstone Project Phase 3", 2, "PRACTICAL"]
+      ]
+    ]
+  },
+  "cyber25": {
+    "label": "CSE (Cybersecurity) · 2025",
+    "source": "Cybersecurity 2025.pdf",
+    "semesters": [
+      [
+        ["Communicative English", 3, "THEORY"],
+        ["Mathematics I", 4, "THEORY"],
+        ["Engineering Physics", 3, "THEORY"],
+        ["Engineering Physics LAB", 2, "PRACTICAL"],
+        ["Problem Solving and Programming in C", 4, "TCP"],
+        ["FOUNDATIONS OF CYBERSECURITY + LAB", 4, "TCP"],
+        ["Digital Design + LAB", 3, "TCP"],
+        ["Extra Academic Activity 1", 1, "EAA"]
+      ],
+      [
+        ["Technical English", 3, "THEORY"],
+        ["Mathematics II", 3, "THEORY"],
+        ["Data Structures + LAB", 4, "TCP"],
+        ["Computer Organization and Architecture", 3, "THEORY"],
+        ["Object Oriented Programming + LAB (C++ based)", 3, "TCP"],
+        ["Discrete Mathematics", 3, "THEORY"],
+        ["SHELL SCRIPTING", 2, "TCP"],
+        ["Extra Academic Activity 2", 1, "EAA"]
+      ],
+      [
+        ["Design and Analysis of Algorithms + LAB", 4, "TCP"],
+        ["MODERN CRYPTOGRAPHY + LAB", 4, "TCP"],
+        ["Theory of Computation", 3, "THEORY"],
+        ["Operating Systems + LAB", 3, "TCP"],
+        ["Linear Algebra for Computer Technologists", 3, "THEORY"],
+        ["JAVA Programming", 2, "THEORY"],
+        ["Environmental Science and Engineering", 2, "THEORY"],
+        ["Engineering Graphics", 1, "PRACTICAL"],
+        ["JAVA Programming LAB", 2, "TCP"]
+      ],
+      [
+        ["Computer Networks + LAB", 3, "TCP"],
+        ["Database Management Systems + LAB", 3, "TCP"],
+        ["VULNERABILITY ASSESSMENT AND PENETRATION TESTING + LAB", 4, "TCP"],
+        ["MACHINE LEARNING ALGORITHMS + LAB", 3, "TCP"],
+        ["Full Stack Web Technologies", 2, "THEORY"],
+        ["Full Stack Web Technologies LAB", 2, "PRACTICAL"],
+        ["Engineering Practices Workshop", 1, "PRACTICAL"],
+        ["SECURE SYSTEM DEVELOPMENT (MINI PROJECT)", 2, "TCP"]
+      ],
+      [
+        ["NETWORK & INFORMATION SECURITY + LAB", 4, "TCP"],
+        ["DISTRIBUTED SYSTEMS + LAB", 4, "TCP"],
+        ["DIGITAL FORENSICS + LAB", 3, "TCP"],
+        ["MINOR STREAM COURSE 1", 3, "THEORY"],
+        ["MINOR STREAM COURSE 2", 3, "THEORY"],
+        ["Ability Enhancement Course Basket", 2, "THEORY"],
+        ["TOOLS FOR ETHICAL HACKING", 1, "PRACTICAL"]
+      ],
+      [
+        ["MALWARE ANALYSIS AND REVERSE ENGINEERING + LAB", 4, "TCP"],
+        ["EMBEDDED SYSTEMS AND SECURITY + LAB", 4, "TCP"],
+        ["Software Engineering", 3, "THEORY"],
+        ["MINOR STREAM COURSE 3", 3, "THEORY"],
+        ["MINOR STREAM BASKET 1", 3, "THEORY"],
+        ["Capstone Project (Phase 1 – Ideation and Literature Review)", 4, "PRACTICAL"],
+        ["Industrial Training/Internship", 2, "PRACTICAL"]
+      ],
+      [
+        ["CLOUD COMPUTING AND SECURITY + LAB", 4, "TCP"],
+        ["BLOCKCHAIN TECHNOLOGY", 3, "THEORY"],
+        ["Compiler Design", 3, "THEORY"],
+        ["MINOR STREAM BASKET 2", 3, "THEORY"],
+        ["MINOR STREAM BASKET 3", 2, "THEORY"],
+        ["Capstone Project (Phase 2 – Prototype)", 6, "PRACTICAL"]
+      ],
+      [
+        ["Professional Ethics and Human Values", 2, "THEORY"],
+        ["Value Added Course Basket", 2, "THEORY"],
+        ["MINOR STREAM BASKET 4", 2, "THEORY"],
+        ["Capstone Project (Phase 3 – Report Writing)", 2, "PRACTICAL"]
+      ]
+    ]
+  },
+  "iot25": {
+    "label": "CSE (Internet of Things) · 2025",
+    "source": "IoT 2025.pdf",
+    "semesters": [
+      [
+        ["Communicative English", 3, "THEORY"],
+        ["Mathematics I", 4, "THEORY"],
+        ["Engineering Physics", 3, "THEORY"],
+        ["Engineering Physics Lab", 2, "PRACTICAL"],
+        ["Problem Solving and Programming in C", 4, "TCP"],
+        ["BASIC ELECTRICAL AND ELECTRONICS ENGINEERING + LAB", 4, "TCP"],
+        ["Digital Design + Lab", 3, "TCP"],
+        ["Extra Academic Activity 1", 1, "EAA"]
+      ],
+      [
+        ["Technical Writing", 3, "THEORY"],
+        ["Mathematics II", 3, "THEORY"],
+        ["Data Structures + LAB", 4, "TCP"],
+        ["Computer Organization and Architecture", 3, "THEORY"],
+        ["Object Oriented Programming + Lab (C++ based)", 3, "TCP"],
+        ["Discrete Mathematics", 3, "THEORY"],
+        ["MICROPROCESSOR AND MICROCONTROLLER LAB", 2, "TCP"],
+        ["Extra Academic Activity 2", 1, "EAA"]
+      ],
+      [
+        ["Design and Analysis of Algorithms + LAB", 4, "TCP"],
+        ["FUNDAMENTALS OF INTERNET OF THINGS + LAB", 4, "TCP"],
+        ["Theory of Computation", 3, "THEORY"],
+        ["Operating Systems + Lab", 3, "TCP"],
+        ["Linear Algebra for Computer Technologists", 3, "THEORY"],
+        ["JAVA Programming", 2, "THEORY"],
+        ["Engineering Graphics", 1, "PRACTICAL"],
+        ["Environmental Science and Engineering", 2, "THEORY"],
+        ["JAVA Programming LAB", 2, "TCP"]
+      ],
+      [
+        ["Computer Networks + LAB", 3, "TCP"],
+        ["Database Management Systems + LAB", 3, "TCP"],
+        ["IOT ARCHITECTURE & PROGRAMMING + LAB", 4, "TCP"],
+        ["MACHINE LEARNING ALGORITHMS + LAB", 3, "TCP"],
+        ["Full Stack Web Technologies", 2, "THEORY"],
+        ["Engineering Practices Workshop", 1, "PRACTICAL"],
+        ["Full Stack Web Technologies LAB", 2, "PRACTICAL"],
+        ["PROGRAM SPECIFIC PROTOTYPE DEVELOPMENT", 2, "TCP"]
+      ],
+      [
+        ["DISTRIBUTED SYSTEMS + LAB", 4, "TCP"],
+        ["WIRELESS COMMUNICATION TECHNIQUES + LAB", 4, "TCP"],
+        ["SIGNAL PROCESSING FOR IOT + LAB", 3, "TCP"],
+        ["MINOR STREAM COURSE 1", 3, "THEORY"],
+        ["MINOR STREAM COURSE 2", 3, "THEORY"],
+        ["Ability Enhancement Course Basket", 2, "THEORY"],
+        ["PCB DESIGN USING CAD TOOLS", 1, "PRACTICAL"]
+      ],
+      [
+        ["FOUNDATION OF ROBOTICS + LAB", 4, "TCP"],
+        ["CLOUD IOT ANALYTICS + LAB", 4, "TCP"],
+        ["Software Engineering", 3, "THEORY"],
+        ["MINOR STREAM COURSE 3", 3, "THEORY"],
+        ["MINOR STREAM BASKET 1", 3, "THEORY"],
+        ["Capstone Project (Phase 1 – Ideation and Literature Review)", 4, "PRACTICAL"],
+        ["Industrial Training/Internship", 2, "PRACTICAL"]
+      ],
+      [
+        ["EDGE INTELLIGENCE + LAB", 4, "TCP"],
+        ["IOT SECURITY ESSENTIALS", 3, "THEORY"],
+        ["Compiler Design", 3, "THEORY"],
+        ["MINOR STREAM BASKET 2", 3, "THEORY"],
+        ["MINOR STREAM BASKET 3", 2, "THEORY"],
+        ["Capstone Project (Phase 2- Prototype/ Publication)", 6, "PRACTICAL"]
+      ],
+      [
+        ["Professional Ethics and Human Values", 2, "THEORY"],
+        ["Value Added Course Basket", 2, "THEORY"],
+        ["MINOR STREAM BASKET 4", 2, "THEORY"],
+        ["Capstone Project (Phase 3 – Report Writing)", 2, "PRACTICAL"]
+      ]
+    ]
+  },
+  "chem25": {
+    "label": "Chemical Engineering · 2025",
+    "source": "BTech Chemical Engineering 2025.pdf",
+    "semesters": [
+      [
+        ["Matrices and Calculus", 4, "THEORY"],
+        ["Engineering Chemistry", 3, "TCP"],
+        ["Communicative English", 3, "TCP"],
+        ["Engineering Graphics", 3, "TCP"],
+        ["Introduction to Chemical Engineering", 3, "THEORY"],
+        ["Professional Ethics and Human Values", 2, "THEORY"],
+        ["Programming in Python for Data Science", 2, "TCP"],
+        ["Makers Space Laboratory", 2, "PRACTICAL"],
+        ["Extra Academic Activity 1", 1, "EAA"]
+      ],
+      [
+        ["Differential Equations and Complex Functions", 3, "THEORY"],
+        ["Technical Writing", 3, "TCP"],
+        ["Engineering Physics", 4, "TCP"],
+        ["Environmental Science", 2, "THEORY"],
+        ["Engineering Thermodynamics", 3, "THEORY"],
+        ["Principles of Electrical and Electronics Engineering", 3, "TCP"],
+        ["Solid Mechanics for Technologists", 3, "THEORY"],
+        ["Chemical Analysis Laboratory", 2, "PRACTICAL"],
+        ["Extra Academic Activity 2", 1, "EAA"]
+      ],
+      [
+        ["Applied Mathematics for Chemical Engineers", 3, "THEORY"],
+        ["Instrumental Methods of Analysis", 2, "THEORY"],
+        ["Chemical Process Industries", 2, "THEORY"],
+        ["Fluid Mechanics for Chemical Engineers", 3, "THEORY"],
+        ["Design Thinking, Innovation and Entrepreneurship", 3, "TCP"],
+        ["Chemical Process Calculations", 3, "THEORY"],
+        ["Data Science Lab for Chemical Engineers", 2, "PRACTICAL"],
+        ["Fluid Mechanics for Chemical Engineers Laboratory", 2, "PRACTICAL"],
+        ["Fluid Flow Simulation Software", 1, "PRACTICAL"]
+      ],
+      [
+        ["Heat Transfer", 3, "THEORY"],
+        ["Materials Science and Technology", 2, "THEORY"],
+        ["Mass Transfer I", 3, "THEORY"],
+        ["Mechanical Operations", 4, "TCP"],
+        ["Energy Audit and Management", 2, "THEORY"],
+        ["Chemical Engineering Thermodynamics", 3, "THEORY"],
+        ["Heat Transfer Laboratory", 2, "PRACTICAL"],
+        ["Piping and Instrumentation Diagram", 1, "PRACTICAL"]
+      ],
+      [
+        ["Process Engineering Economics", 3, "THEORY"],
+        ["Chemical Reaction Engineering I", 3, "THEORY"],
+        ["Mass Transfer II", 2, "THEORY"],
+        ["Numerical Methods in Chemical Engineering", 4, "TCP"],
+        ["Sustainable Energy Technology", 3, "THEORY"],
+        ["Experimental and Analytical Methods in Chemical Engineering", 3, "THEORY"],
+        ["Mass Transfer Laboratory", 2, "PRACTICAL"]
+      ],
+      [
+        ["Transport Phenomena", 3, "THEORY"],
+        ["Chemical Reaction Engineering II", 2, "THEORY"],
+        ["Process Instrumentation, Dynamics and Control", 4, "TCP"],
+        ["Industrial Process Plant Safety", 2, "THEORY"],
+        ["Program Minor 1", 3, "THEORY"],
+        ["Program Minor 2", 3, "THEORY"],
+        ["Chemical Reaction Engineering & Thermodynamics Laboratory", 2, "PRACTICAL"],
+        ["Capstone Project Phase 1", 4, "PRACTICAL"]
+      ],
+      [
+        ["Chemical Process Modeling and Simulation", 4, "TCP"],
+        ["Process Equipment Design", 3, "TCP"],
+        ["Program Minor 3", 3, "THEORY"],
+        ["Program Minor 4", 3, "THEORY"],
+        ["Program Minor 5", 2, "THEORY"],
+        ["Ability Enhancement Course", 2, "TCP"],
+        ["Capstone Project Phase 2", 6, "PRACTICAL"],
+        ["Internship", 2, "PRACTICAL"]
+      ],
+      [
+        ["Program Minor - 6", 2, "THEORY"],
+        ["Program Minor -7", 3, "THEORY"],
+        ["Capstone Project Phase 3", 2, "PRACTICAL"]
+      ]
+    ]
+  },
+  "civil25": {
+    "label": "Civil Engineering · 2025",
+    "source": "Civil Engineering 2025.pdf",
+    "semesters": [
+      [
+        ["Matrices and Calculus", 4, "THEORY"],
+        ["Engineering Chemistry", 3, "TCP"],
+        ["Communicative English", 3, "TCP"],
+        ["Engineering Graphics", 3, "TCP"],
+        ["Engineering Mechanics for Civil Engineering", 3, "THEORY"],
+        ["Professional Ethics and Human Values", 2, "THEORY"],
+        ["Programming in Python for Data Science", 2, "TCP"],
+        ["Makers Space Laboratory", 2, "PRACTICAL"],
+        ["Extra Academic Activity 1", 1, "EAA"]
+      ],
+      [
+        ["Differential Equations and Complex Functions", 3, "THEORY"],
+        ["Technical Writing", 3, "TCP"],
+        ["Engineering Physics", 4, "TCP"],
+        ["Environmental Science", 2, "THEORY"],
+        ["Civil Engineering Fundamentals and Practices", 5, "TCP"],
+        ["Basic Electrical and Instrumentation Engineering", 3, "THEORY"],
+        ["Sustainability Practices Laboratory", 2, "PRACTICAL"],
+        ["Extra Academic Activity 2", 1, "EAA"]
+      ],
+      [
+        ["Statistics and Numerical Methods", 3, "TCP"],
+        ["Strength of Materials", 3, "THEORY"],
+        ["Construction Techniques and Practices", 2, "THEORY"],
+        ["Construction Materials", 3, "THEORY"],
+        ["Design Thinking, Innovation and Entrepreneurship", 3, "TCP"],
+        ["Fluid Mechanics", 3, "THEORY"],
+        ["Strength of Materials Laboratory", 1.5, "PRACTICAL"],
+        ["Construction Materials Laboratory", 1.5, "PRACTICAL"],
+        ["Computer Aided Civil Engineering Drawing", 1, "PRACTICAL"]
+      ],
+      [
+        ["Surveying Theory and Practice", 4, "TCP"],
+        ["Concrete Technology", 3, "THEORY"],
+        ["Applied Hydraulics Engineering", 4, "TCP"],
+        ["Soil Mechanics", 3, "THEORY"],
+        ["Material and Energy Science for Buildings", 2, "THEORY"],
+        ["Structural Analysis", 3, "THEORY"],
+        ["Computational Mechanics Laboratory", 1, "PRACTICAL"]
+      ],
+      [
+        ["Design of Reinforced Concrete Structures", 3, "THEORY"],
+        ["Construction Project management", 4, "TCP"],
+        ["Foundation Engineering and Practices", 4, "TCP"],
+        ["Water Supply Engineering", 3, "THEORY"],
+        ["Irrigation Engineering", 3, "THEORY"],
+        ["Machine Learning Techniques for Civil Engineers", 3, "TCP"],
+        ["Construction Safety and Risk Management", 1, "THEORY"]
+      ],
+      [
+        ["Design of Steel Structures", 3, "THEORY"],
+        ["Railways, Airports and Harbour Engineering", 3, "THEORY"],
+        ["Wastewater Engineering and Laboratory", 4, "TCP"],
+        ["Quantity Surveying and Costing", 3, "THEORY"],
+        ["Program Minor 1", 3, "THEORY"],
+        ["Program Minor 2", 3, "THEORY"],
+        ["Capstone Project Phase 1", 4, "PRACTICAL"]
+      ],
+      [
+        ["Highway Engineering and Practice", 4, "TCP"],
+        ["Green Built Environment", 3, "THEORY"],
+        ["Program Minor 3", 3, "THEORY"],
+        ["Program Minor 4", 3, "THEORY"],
+        ["Program Minor 5", 2, "THEORY"],
+        ["Introduction to Building Information Modeling", 2, "TCP"],
+        ["Capstone Project Phase 2", 6, "PRACTICAL"],
+        ["Internship", 2, "PRACTICAL"]
+      ],
+      [
+        ["Program Minor 6", 2, "THEORY"],
+        ["Program Minor 7", 3, "THEORY"],
+        ["Capstone Project Phase 3", 2, "PRACTICAL"]
+      ]
+    ]
+  },
+  "civil26": {
+    "label": "Civil Engineering · 2026",
+    "source": "R2026 Civil.pdf",
+    "semesters": [
+      [
+        ["Algebra and Calculus for Engineers", 3, "THEORY"],
+        ["Engineering Chemistry", 3, "TCP"],
+        ["Communicative English", 3, "TCP"],
+        ["Engineering Graphics", 3, "TCP"],
+        ["Engineering Mechanics for Civil Engineering", 3, "THEORY"],
+        ["Professional Ethics and Human Values", 2, "THEORY"],
+        ["Programming in Python for Data Science", 2, "TCP"],
+        ["Sustainability Practices Laboratory", 2, "PRACTICAL"]
+      ],
+      [
+        ["Calculus of Vectors, Complex Functions and Laplace Transforms", 3, "THEORY"],
+        ["English for Engineers", 3, "TCP"],
+        ["Engineering Physics", 3, "TCP"],
+        ["Environmental Engineering", 2, "THEORY"],
+        ["Civil Engineering Fundamentals and Practices", 5, "TCP"],
+        ["Basic Electrical and Electronics Engineering", 3, "THEORY"],
+        ["Makers Space Laboratory", 2, "PRACTICAL"]
+      ],
+      [
+        ["Numerical Methods and Statistics for Civil Engineering", 3, "TCP"],
+        ["Strength of Materials", 3, "THEORY"],
+        ["Construction Techniques and Practices", 2, "THEORY"],
+        ["Construction Materials", 3, "THEORY"],
+        ["Design thinking, Innovation and Entrepreneurship", 3, "TCP"],
+        ["Fluid Mechanics", 3, "THEORY"],
+        ["Strength of Materials Laboratory", 1.5, "PRACTICAL"],
+        ["Construction Materials Laboratory", 1.5, "PRACTICAL"],
+        ["Computer Aided Civil Engineering Drawing", 1, "PRACTICAL"]
+      ],
+      [
+        ["Surveying Theory and Practice (TCP)", 4, "TCP"],
+        ["Applied Hydraulics Engineering (TCP)", 4, "TCP"],
+        ["Concrete Technology", 3, "THEORY"],
+        ["Soil Mechanics", 3, "THEORY"],
+        ["Material and Energy Science for Buildings", 2, "THEORY"],
+        ["Structural Analysis", 3, "THEORY"],
+        ["Computational Mechanics Laboratory", 1, "PRACTICAL"],
+        ["Independent Research /Extra Academic Activity", 1, "PRACTICAL"]
+      ],
+      [
+        ["Design of Reinforced Concrete Structures", 3, "THEORY"],
+        ["Construction Engineering Project management (TCP)", 4, "TCP"],
+        ["Foundation Engineering and Practices (TCP)", 4, "TCP"],
+        ["Water Supply Engineering", 3, "THEORY"],
+        ["Irrigation Engineering", 3, "THEORY"],
+        ["Machine Learning Techniques for Civil Engineers", 3, "TCP"],
+        ["Independent Research /Extra Academic Activity", 1, "PRACTICAL"]
+      ],
+      [
+        ["Design of Steel Structures", 3, "THEORY"],
+        ["Railways, Airports and Harbour Engineering", 3, "THEORY"],
+        ["Wastewater Engineering and Laboratory (TCP)", 4, "TCP"],
+        ["Quantity Surveying and Costing", 3, "THEORY"],
+        ["Minor Stream Course 1", 3, "THEORY"],
+        ["Minor Stream Course 2", 3, "THEORY"],
+        ["Capstone Project Phase 1", 4, "PRACTICAL"]
+      ],
+      [
+        ["Highway Engineering and Practice (TCP)", 4, "TCP"],
+        ["Green Built Environment", 3, "THEORY"],
+        ["Minor Stream Course 3", 3, "THEORY"],
+        ["Minor Stream Basket 1", 3, "THEORY"],
+        ["Minor Stream Basket 2", 2, "THEORY"],
+        ["Introduction to Building Information Modeling", 2, "TCP"],
+        ["Capstone Project Phase 2", 6, "PRACTICAL"],
+        ["Summer Internship", 2, "PRACTICAL"]
+      ],
+      [
+        ["Minor Stream Basket 3", 2, "THEORY"],
+        ["Minor Stream Basket 4", 3, "THEORY"],
+        ["Capstone Project Phase 3", 2, "PRACTICAL"]
+      ]
+    ]
+  },
+  "cse25": {
+    "label": "Computer Science & Engineering · 2025",
+    "source": "CSE 2025.pdf",
+    "semesters": [
+      [
+        ["Communicative English", 3, "THEORY"],
+        ["Mathematics I", 4, "THEORY"],
+        ["Engineering Physics", 3, "THEORY"],
+        ["Engineering Physics LAB", 2, "PRACTICAL"],
+        ["Problem Solving and Programming in C", 4, "TCP"],
+        ["Basic Electrical Technology", 2, "THEORY"],
+        ["Digital Design + LAB", 3, "TCP"],
+        ["Extra Academic Activity 1", 1, "EAA"]
+      ],
+      [
+        ["Technical Writing", 3, "THEORY"],
+        ["Mathematics II", 3, "THEORY"],
+        ["Data Structures", 3, "THEORY"],
+        ["Computer Organization and Architecture", 3, "THEORY"],
+        ["Object Oriented Programming + LAB", 3, "TCP"],
+        ["Environmental Science and Engineering", 2, "THEORY"],
+        ["Data Structures Lab", 2, "PRACTICAL"],
+        ["Unix Scripting Environment", 1, "PRACTICAL"],
+        ["Extra Academic Activity 2", 1, "EAA"]
+      ],
+      [
+        ["Design and Analysis of Algorithms + LAB", 5, "TCP"],
+        ["Database Management Systems", 3, "THEORY"],
+        ["Linear Algebra", 3, "THEORY"],
+        ["Java Programming + LAB", 4, "TCP"],
+        ["Operating Systems +LAB", 5, "TCP"],
+        ["Interactive Engineering graphics", 1, "PRACTICAL"],
+        ["Database Management Systems Lab", 2, "PRACTICAL"]
+      ],
+      [
+        ["Computer Networks + LAB", 5, "TCP"],
+        ["Artificial Intelligence + LAB", 3, "TCP"],
+        ["Discrete Mathematics", 3, "THEORY"],
+        ["Full Stack Web Technologies", 3, "THEORY"],
+        ["Full Stack Web Technologies LAB", 2, "PRACTICAL"],
+        ["Embedded Programming + LAB", 3, "TCP"],
+        ["Engineering Practices Laboratory", 1, "PRACTICAL"],
+        ["Small Scale Application Development (MINI PROJECT)", 2, "TCP"]
+      ],
+      [
+        ["Quantum Computing Fundamentals", 3, "THEORY"],
+        ["Machine Learning + LAB", 4, "TCP"],
+        ["Theory of Computation", 3, "THEORY"],
+        ["MINOR STREAM COURSE 1", 3, "THEORY"],
+        ["MINOR STREAM COURSE 2", 3, "THEORY"],
+        ["Ability Enhancement Course Basket", 2, "THEORY"],
+        ["AI-Assisted Software Development and Collaboration", 2, "PRACTICAL"],
+        ["Value Added Course Basket", 2, "THEORY"]
+      ],
+      [
+        ["Computer Security + LAB", 4, "TCP"],
+        ["Computer Graphics + LAB", 4, "TCP"],
+        ["Software Engineering + LAB", 3, "TCP"],
+        ["MINOR STREAM COURSE 3", 3, "THEORY"],
+        ["MINOR STREAM BASKET 1", 3, "THEORY"],
+        ["Capstone Project (Phase 1 – Ideation and Literature Review)", 4, "PRACTICAL"]
+      ],
+      [
+        ["Big Data Systems + LAB", 4, "TCP"],
+        ["Distributed Systems", 3, "THEORY"],
+        ["Compiler Design + LAB", 3, "TCP"],
+        ["MINOR STREAM BASKET 2", 3, "THEORY"],
+        ["MINOR STREAM BASKET 3", 2, "THEORY"],
+        ["Capstone Project (Phase 2 – Prototype)", 6, "PRACTICAL"],
+        ["Industrial Training/Internship", 2, "PRACTICAL"]
+      ],
+      [
+        ["Value Added Course Basket", 2, "THEORY"],
+        ["Professional Ethics and Human Values", 2, "THEORY"],
+        ["MINOR STREAM BASKET 4", 2, "THEORY"],
+        ["Capstone Project (Phase 3)", 2, "PRACTICAL"]
+      ]
+    ]
+  },
+  "cse26": {
+    "label": "Computer Science & Engineering · 2026",
+    "source": "BTech CSE 2026.pdf",
+    "semesters": [
+      [
+        ["Mathematics I", 4, "THEORY"],
+        ["Engineering Physics", 3, "THEORY"],
+        ["Engineering Physics Lab", 2, "PRACTICAL"],
+        ["Communicative English", 3, "TCP"],
+        ["Introduction to Programming Using C", 3, "TCP"],
+        ["Digital Principles and System Design", 3, "TCP"],
+        ["Professional Ethics and Human Values", 2, "THEORY"],
+        ["Version Control and Collaboration Lab", 2, "PRACTICAL"]
+      ],
+      [
+        ["Statistics & Probability", 3, "THEORY"],
+        ["English for Engineers", 3, "TCP"],
+        ["Programming in Python for Data Science", 2, "TCP"],
+        ["Environmental Engineering", 2, "THEORY"],
+        ["Data Structures", 3, "THEORY"],
+        ["Computer Organization and Architecture", 3, "THEORY"],
+        ["Makers Space Lab", 2, "PRACTICAL"],
+        ["Data Structures Lab", 2, "PRACTICAL"]
+      ],
+      [
+        ["Mathematics III", 3, "THEORY"],
+        ["Design and Analysis of Algorithm", 4, "TCP"],
+        ["Embedded Programming", 2, "TCP"],
+        ["Operating Systems", 3, "THEORY"],
+        ["Design Thinking, Innovation & Entrepreneurship", 3, "TCP"],
+        ["Object Oriented Programming", 3, "TCP"],
+        ["Operating Systems Lab", 2, "PRACTICAL"],
+        ["Competitive Programming", 1, "PRACTICAL"]
+      ],
+      [
+        ["Database Management System", 3, "THEORY"],
+        ["Artificial Intelligence", 3.5, "TCP"],
+        ["Software Engineering and Practices", 3, "TCP"],
+        ["Discrete Mathematics", 3, "THEORY"],
+        ["Internet Programming", 2, "THEORY"],
+        ["Microcontrollers and Interfacing", 3, "TCP"],
+        ["Database Management System Lab", 1.5, "PRACTICAL"],
+        ["Full Stack Development Lab", 1, "PRACTICAL"],
+        ["Independent Research / Extra Academic Activity", 1, "PRACTICAL"]
+      ],
+      [
+        ["Distributed Systems", 3, "TCP"],
+        ["Computer Networks", 4, "TCP"],
+        ["Machine Learning", 4, "TCP"],
+        ["Theory of Computation", 3, "THEORY"],
+        ["Principles of Edge Computing", 3, "THEORY"],
+        ["Quantum Computing Fundamentals", 3, "THEORY"],
+        ["Independent Research / Extra Academic Activity", 1, "PRACTICAL"]
+      ],
+      [
+        ["Computer Graphics", 3, "TCP"],
+        ["Compiler Design", 3, "TCP"],
+        ["Agile Methodologies", 2, "THEORY"],
+        ["GPU Computing", 2, "THEORY"],
+        ["Network and Computer Security", 3, "TCP"],
+        ["Program Minor 1", 3, "THEORY"],
+        ["Program Minor 2", 3, "THEORY"],
+        ["Capstone Project Phase 1", 4, "PRACTICAL"]
+      ],
+      [
+        ["Cloud Computing", 4, "TCP"],
+        ["Digital Forensics", 3, "THEORY"],
+        ["Program Minor 3", 3, "THEORY"],
+        ["Program Minor 4 – Basket 1", 3, "THEORY"],
+        ["Program Minor 5 – Basket 2", 2, "THEORY"],
+        ["Ability Enhancement Course Basket", 2, "THEORY"],
+        ["Capstone Project Phase 2", 6, "PRACTICAL"],
+        ["Internship", 2, "PRACTICAL"]
+      ],
+      [
+        ["Program Minor – 6 – Basket 3", 2, "THEORY"],
+        ["Program Minor – 7 – Basket 4", 3, "THEORY"],
+        ["Capstone Project Phase 3", 2, "PRACTICAL"]
+      ]
+    ]
+  },
+  "vlsi25": {
+    "label": "ECE (VLSI Design and Technology) · 2025",
+    "source": "BTech ECE VLSI 2025.pdf",
+    "semesters": [
+      [
+        ["Matrices and Calculus", 4, "THEORY"],
+        ["Engineering Physics", 3, "THEORY"],
+        ["Communicative English", 3, "TCP"],
+        ["Electron Devices and Circuits", 3, "THEORY"],
+        ["Circuit Analysis", 3, "THEORY"],
+        ["Professional Ethics and Human Values", 2, "THEORY"],
+        ["Electronics Engineering Practice", 2, "PRACTICAL"],
+        ["Engineering Physics Laboratory", 2, "PRACTICAL"],
+        ["Extra Academic Activity 1", 1, "EAA"]
+      ],
+      [
+        ["Differential Equations and Complex Functions", 3, "THEORY"],
+        ["Technical Writing", 3, "TCP"],
+        ["Programming in Python for Data Science", 2, "TCP"],
+        ["Environmental Science", 2, "THEORY"],
+        ["Digital Electronics", 4, "TCP"],
+        ["Analog Electronics", 4, "TCP"],
+        ["PCB Design", 2, "PRACTICAL"],
+        ["Extra Academic Activity 2", 1, "EAA"]
+      ],
+      [
+        ["Random Signal Analysis", 3, "TCP"],
+        ["Linear Integrated Circuits", 2, "THEORY"],
+        ["Microprocessors and Microcontrollers", 3, "TCP"],
+        ["Signals and Systems", 3, "THEORY"],
+        ["Design Thinking, Innovation, and Entrepreneurship", 3, "TCP"],
+        ["Electromagnetics", 3, "THEORY"],
+        ["Linear Integrated Circuits Laboratory", 2, "PRACTICAL"],
+        ["Signals and Systems Laboratory", 2, "PRACTICAL"],
+        ["PCB Fabrication and Assembly", 1, "PRACTICAL"],
+        ["Interactive Engineering graphics", 1, "PRACTICAL"]
+      ],
+      [
+        ["Digital Signal Processing", 4, "TCP"],
+        ["Transmission Lines and Waveguides", 2, "THEORY"],
+        ["Principles of Communication Systems", 3, "THEORY"],
+        ["Digital System Design using HDL", 3, "TCP"],
+        ["Control Systems", 2, "THEORY"],
+        ["Semiconductor Device Modeling", 3, "THEORY"],
+        ["Communication Engineering Laboratory", 2, "PRACTICAL"],
+        ["EDA Tools for Semiconductor Device Modeling", 1, "PRACTICAL"],
+        ["Engineering Practices Laboratory", 1, "PRACTICAL"]
+      ],
+      [
+        ["Nano Scale Transistors", 3, "THEORY"],
+        ["Full Custom Digital IC Design", 4, "TCP"],
+        ["Full Custom Analog IC Design", 4, "TCP"],
+        ["VLSI Interconnects & Modelling", 3, "THEORY"],
+        ["OOPS and Data Structures", 4, "TCP"],
+        ["Principles of Semiconductor Technology", 1, "THEORY"]
+      ],
+      [
+        ["VLSI Design Automation", 3, "THEORY"],
+        ["Full Custom Mixed Signal IC Design", 4, "TCP"],
+        ["Full Custom RF IC Design", 4, "TCP"],
+        ["System on Chip Design", 2, "THEORY"],
+        ["Program Minor 1", 3, "TCP"],
+        ["Program Minor 2", 3, "TCP"],
+        ["Capstone Project Phase 1", 4, "PRACTICAL"]
+      ],
+      [
+        ["VLSI Testing and Verification", 4, "TCP"],
+        ["Low Power IC Design", 3, "TCP"],
+        ["Program Minor 3", 3, "THEORY"],
+        ["Program Minor 4", 3, "THEORY"],
+        ["Program Minor 5", 2, "PRACTICAL"],
+        ["Ability Enhancement Course ", 2, "THEORY"],
+        ["Capstone Project Phase 2", 6, "PRACTICAL"],
+        ["Internship", 2, "PRACTICAL"]
+      ],
+      [
+        ["Program Minor 6", 2, "THEORY"],
+        ["Program Minor 7", 3, "THEORY"],
+        ["Capstone Project Phase 3", 2, "PRACTICAL"]
+      ]
+    ]
+  },
+  "eee25": {
+    "label": "Electrical & Electronics Engineering · 2025",
+    "source": "EEE 2025.pdf",
+    "semesters": [
+      [
+        ["Matrices and Calculus", 4, "THEORY"],
+        ["Engineering Physics", 3, "THEORY"],
+        ["Communicative English", 3, "TCP"],
+        ["Circuit theory", 3, "THEORY"],
+        ["Electromagnetic Theory", 3, "THEORY"],
+        ["Professional Ethics and Human Values", 2, "THEORY"],
+        ["Engineering Physics Laboratory", 2, "PRACTICAL"],
+        ["Makers Space Laboratory", 2, "PRACTICAL"],
+        ["Extra Academic Activity", 1, "EAA"]
+      ],
+      [
+        ["Differential Equations and Complex Functions", 3, "THEORY"],
+        ["Technical Writing", 3, "TCP"],
+        ["Programming in Python for Data Science", 2, "TCP"],
+        ["Environmental Science", 2, "THEORY"],
+        ["Electronic Devices and Circuits", 4, "TCP"],
+        ["Digital Logic circuits", 4, "TCP"],
+        ["Circuit and EMT Lab", 2, "PRACTICAL"],
+        ["Extra Academic Activity", 1, "EAA"]
+      ],
+      [
+        ["Numerical Computation and Probability Models", 3, "THEORY"],
+        ["Material Sciences", 2, "THEORY"],
+        ["Electrical Machines - I", 3, "THEORY"],
+        ["Analog Circuits", 3, "THEORY"],
+        ["Design Thinking, Innovation and Entrepreneurship", 3, "TCP"],
+        ["Control Systems", 3, "THEORY"],
+        ["Electrical Machines – I Laboratory", 2, "PRACTICAL"],
+        ["Analog Circuits Laboratory", 2, "PRACTICAL"],
+        ["Engineering Graphics and CAD for EEE", 1, "PRACTICAL"]
+      ],
+      [
+        ["Microprocessor and Microcontroller", 4, "TCP"],
+        ["Power Plant Mechanics", 3, "THEORY"],
+        ["Electrical Machines – II", 3, "THEORY"],
+        ["Electrical Measurement and Instrumentation", 3, "THEORY"],
+        ["Electrical Energy Utilization", 3, "THEORY"],
+        ["Transmission and Distribution", 3, "THEORY"],
+        ["Electrical Machines – II Laboratory", 2, "PRACTICAL"],
+        ["Practical Aspects of Control Systems and Instrumentation", 1, "PRACTICAL"],
+        ["Semiconductor Fabrication Technology", 1, "PRACTICAL"]
+      ],
+      [
+        ["Embedded System Design", 3, "THEORY"],
+        ["Power System Analysis", 4, "TCP"],
+        ["Power Electronics", 4, "TCP"],
+        ["Digital Signal Processing", 3, "THEORY"],
+        ["Industrial Automation", 3, "THEORY"],
+        ["Introduction to Robotics", 2, "THEORY"],
+        ["Electrical Machine Design", 2, "THEORY"]
+      ],
+      [
+        ["Protection and Switchgear", 3, "THEORY"],
+        ["Power System Operation and Control", 4, "TCP"],
+        ["Computational Data Structures in Electrical Systems", 4, "TCP"],
+        ["Program Minor 1", 3, "THEORY"],
+        ["Program Minor 2", 3, "THEORY"],
+        ["Capstone Project Phase 1", 4, "PRACTICAL"]
+      ],
+      [
+        ["Modern Electric Drives", 4, "TCP"],
+        ["Flexible AC Transmission Systems", 3, "THEORY"],
+        ["Program Minor 3", 3, "THEORY"],
+        ["Program Minor 4", 3, "THEORY"],
+        ["Program Minor 5", 2, "THEORY"],
+        ["Ability Enhancement Course", 2, "THEORY"],
+        ["Capstone Project Phase 2", 6, "PRACTICAL"],
+        ["Internship", 2, "PRACTICAL"]
+      ],
+      [
+        ["Program Minor 6", 2, "THEORY"],
+        ["Program Minor 7", 3, "THEORY"],
+        ["Capstone Project Phase 3", 2, "PRACTICAL"]
+      ]
+    ]
+  },
+  "ece25": {
+    "label": "Electronics & Communication Engineering · 2025",
+    "source": "ECE 2025.pdf",
+    "semesters": [
+      [
+        ["Matrices and Calculus", 4, "THEORY"],
+        ["Engineering Physics", 3, "THEORY"],
+        ["Communicative English", 3, "TCP"],
+        ["Electron Devices and Circuits", 3, "THEORY"],
+        ["Circuit Analysis", 3, "THEORY"],
+        ["Professional Ethics and Human Values", 2, "THEORY"],
+        ["Electronics Engineering Practice", 2, "PRACTICAL"],
+        ["Engineering Physics Laboratory", 2, "PRACTICAL"],
+        ["Extra Academic Activity 1", 1, "EAA"]
+      ],
+      [
+        ["Differential Equations and Complex Functions", 3, "THEORY"],
+        ["Technical Writing", 3, "TCP"],
+        ["Programming in Python for Data Science", 2, "TCP"],
+        ["Environmental Science", 2, "THEORY"],
+        ["Digital Electronics", 4, "TCP"],
+        ["Analog Electronics", 4, "TCP"],
+        ["PCB Design", 2, "PRACTICAL"],
+        ["Extra Academic Activity 2", 1, "EAA"]
+      ],
+      [
+        ["Random Signal Analysis", 3, "TCP"],
+        ["Linear Integrated Circuits", 2, "THEORY"],
+        ["Microprocessors and Microcontrollers", 3, "TCP"],
+        ["Signals and Systems", 3, "THEORY"],
+        ["Design Thinking, Innovation, and Entrepreneurship", 3, "TCP"],
+        ["Electromagnetics", 3, "THEORY"],
+        ["Linear Integrated Circuits Laboratory", 2, "PRACTICAL"],
+        ["Signals and Systems Laboratory", 2, "PRACTICAL"],
+        ["PCB Fabrication and Assembly", 1, "PRACTICAL"],
+        ["Interactive Engineering graphics", 1, "PRACTICAL"]
+      ],
+      [
+        ["Digital Signal Processing", 4, "TCP"],
+        ["Transmission Lines and Waveguides", 2, "THEORY"],
+        ["Principles of Communication Systems", 3, "THEORY"],
+        ["Digital System Design using HDL", 3, "TCP"],
+        ["Control Systems", 2, "THEORY"],
+        ["Principles of VLSI Design", 3, "THEORY"],
+        ["Communication Engineering Laboratory", 2, "PRACTICAL"],
+        ["EDA Tools for VLSI Circuit Design", 1, "PRACTICAL"],
+        ["Engineering Practices Laboratory", 1, "PRACTICAL"]
+      ],
+      [
+        ["Audio Signal Processing", 3, "THEORY"],
+        ["Digital Communication", 4, "TCP"],
+        ["Data Communication and Networking", 4, "TCP"],
+        ["Antenna and Wave Propagation", 3, "THEORY"],
+        ["OOPS and Data Structures", 4, "TCP"],
+        ["Principles of Semiconductor Technology", 1, "THEORY"]
+      ],
+      [
+        ["Digital Image and Video Processing", 3, "THEORY"],
+        ["Microwave Engineering", 4, "TCP"],
+        ["System Design for IoT", 4, "TCP"],
+        ["Wireless Communication", 2, "THEORY"],
+        ["Program Minor 1", 3, "THEORY"],
+        ["Program Minor 2", 3, "THEORY"],
+        ["Capstone Project Phase 1", 4, "PRACTICAL"]
+      ],
+      [
+        ["Deep Learning", 4, "TCP"],
+        ["Communication Network Security", 3, "THEORY"],
+        ["Program Minor 3", 3, "THEORY"],
+        ["Program Minor 4", 3, "THEORY"],
+        ["Program Minor 5", 2, "THEORY"],
+        ["Ability Enhancement Course ", 2, "THEORY"],
+        ["Capstone Project Phase 2", 6, "PRACTICAL"],
+        ["Internship", 2, "PRACTICAL"]
+      ],
+      [
+        ["Program Minor 6", 2, "THEORY"],
+        ["Program Minor 7", 3, "THEORY"],
+        ["Capstone Project Phase 3", 2, "PRACTICAL"]
+      ]
+    ]
+  },
+  "ece26": {
+    "label": "Electronics & Communication Engineering · 2026",
+    "source": "ECE 2026.pdf",
+    "semesters": [
+      [
+        ["Algebra and Calculus", 4, "THEORY"],
+        ["Engineering Physics", 3, "THEORY"],
+        ["Engineering Physics Laboratory", 2, "PRACTICAL"],
+        ["Communicative English", 3, "TCP"],
+        ["Electron Devices", 3, "THEORY"],
+        ["Circuit Analysis", 3, "THEORY"],
+        ["Professional Ethics and Human Values", 2, "THEORY"],
+        ["Electronics Engineering Practice", 2, "PRACTICAL"]
+      ],
+      [
+        ["Complex Functions and Laplace Transforms", 3, "THEORY"],
+        ["English for Engineers", 3, "TCP"],
+        ["Programming in Python for Data Science", 2, "TCP"],
+        ["Environmental Engineering", 2, "THEORY"],
+        ["Digital Electronics", 4, "TCP"],
+        ["Analog Electronics", 4, "TCP"],
+        ["PCB Design", 2, "PRACTICAL"]
+      ],
+      [
+        ["Random Signal Analysis", 3, "TCP"],
+        ["Linear Integrated Circuits", 2, "THEORY"],
+        ["Microprocessors and Microcontrollers", 3, "TCP"],
+        ["Signals and Systems", 3, "THEORY"],
+        ["Design Thinking, Innovation, and Entrepreneurship", 3, "TCP"],
+        ["Electromagnetics", 3, "THEORY"],
+        ["Linear Integrated Circuits Laboratory", 2, "PRACTICAL"],
+        ["Signals and Systems Laboratory", 2, "PRACTICAL"],
+        ["PCB Fabrication and Assembly", 1, "PRACTICAL"]
+      ],
+      [
+        ["Digital Signal Processing", 4.5, "TCP"],
+        ["Transmission Lines and Waveguides", 2, "THEORY"],
+        ["Principles of Communication Systems", 3, "THEORY"],
+        ["Digital System Design using HDL", 3, "TCP"],
+        ["Control Systems", 2, "THEORY"],
+        ["Principles of VLSI Design", 3, "THEORY"],
+        ["Communication Engineering Laboratory", 1.5, "PRACTICAL"],
+        ["EDA Tools for VLSI Circuit Design", 1, "PRACTICAL"],
+        ["Independent Research / Extra Academic Activity", 1, "PRACTICAL"]
+      ],
+      [
+        ["Audio Signal Processing", 3, "THEORY"],
+        ["Digital Communication", 4, "TCP"],
+        ["Data Communication and Networking", 4, "TCP"],
+        ["Antenna and Wave Propagation", 3, "THEORY"],
+        ["OOPS and Data Structures", 4, "TCP"],
+        ["Principles of Semiconductor Technology", 1, "THEORY"],
+        ["Independent Research / Extra Academic Activity", 1, "PRACTICAL"]
+      ],
+      [
+        ["Digital Image and Video Processing", 3, "THEORY"],
+        ["Microwave Engineering", 4, "TCP"],
+        ["System Design for IoT", 4, "TCP"],
+        ["Wireless Communication", 2, "THEORY"],
+        ["Program Minor 1", 3, "THEORY"],
+        ["Program Minor 2", 3, "THEORY"],
+        ["Capstone Project Phase 1", 4, "PRACTICAL"]
+      ],
+      [
+        ["Deep Learning", 4, "TCP"],
+        ["Communication Network Security", 3, "THEORY"],
+        ["Program Minor 3", 3, "THEORY"],
+        ["Program Minor 4", 3, "THEORY"],
+        ["Program Minor 5", 2, "THEORY"],
+        ["Ability Enhancement Course", 2, "THEORY"],
+        ["Capstone Project Phase 2", 6, "PRACTICAL"],
+        ["Internship", 2, "PRACTICAL"]
+      ],
+      [
+        ["Program Minor 6", 2, "THEORY"],
+        ["Program Minor 7", 3, "THEORY"],
+        ["Capstone Project Phase 3", 2, "PRACTICAL"]
+      ]
+    ]
+  },
+  "it25": {
+    "label": "Information Technology · 2025",
+    "source": "BTech IT 2025.pdf",
+    "revisions": {"1": 2, "2": 2},
+    "semesters": [
+      [
+        ["Mathematics I", 4, "THEORY"],
+        ["Electrical and Electronics Essentials for IT", 2, "THEORY"],
+        ["Communicative English", 3, "TCP"],
+        ["Computational Thinking and Problem Solving with Python", 3, "TCP"],
+        ["Introduction to Web Programming", 3, "TCP"],
+        ["Professional Ethics and Human Values", 2, "THEORY"],
+        ["Open-Source Tools and Prompt Engineering", 2, "PRACTICAL"],
+        ["Extra Academic Activity 1", 1, "EAA"],
+        ["Introduction to ARVR", 2, "PRACTICAL"]
+      ],
+      [
+        ["Mathematics II", 3, "THEORY"],
+        ["Technical Writing", 3, "TCP"],
+        ["Electrical and Electronics Essentials for IT", 2, "THEORY"],
+        ["Environmental Science", 2, "THEORY"],
+        ["C Programming and Data Structures", 3, "THEORY"],
+        ["Data Science Principles and Analytical Tools", 3, "TCP"],
+        ["Engineering Physics", 3, "THEORY"],
+        ["C Programming and Data Structures Laboratory", 2, "PRACTICAL"],
+        ["Extra Academic Activity 2", 1, "EAA"]
+      ],
+      [
+        ["Mathematical Foundations for Computing Technology", 3, "THEORY"],
+        ["Object Oriented Programming with Java", 2, "THEORY"],
+        ["Artificial Intelligence Concepts and Applications", 2, "THEORY"],
+        ["Digital Systems and Microprocessors", 4, "TCP"],
+        ["Design, Thinking, Innovation and Entrepreneurship", 1, "PRACTICAL"],
+        ["Information and Communication Systems", 2, "THEORY"],
+        ["Advanced Data Structures and Design and Analysis of Algorithms", 3, "TCP"],
+        ["Object Oriented Programming with Java Laboratory", 2, "PRACTICAL"],
+        ["Introduction to Cyber Security", 1, "PRACTICAL"],
+        ["Interactive Engineering Graphics", 1, "PRACTICAL"]
+      ],
+      [
+        ["Principles of Software Engineering and Practices", 3, "THEORY"],
+        ["Computer Organization and Architecture", 3, "THEORY"],
+        ["Database Management Systems", 3, "THEORY"],
+        ["Pattern Recognition and Machine Learning", 3, "TCP"],
+        ["Data Analytics and Business Intelligence", 3, "TCP"],
+        ["Principles of Operating Systems", 3, "TCP"],
+        ["Database Management Systems Laboratory", 2, "PRACTICAL"],
+        ["GPU Architectures", 1, "PRACTICAL"],
+        ["Independent Research / Extra Academic Activity", 1, "PRACTICAL"],
+        ["Engineering Practice Lab", 1, "PRACTICAL"]
+      ],
+      [
+        ["Full Stack Development", 4, "TCP"],
+        ["Data Communication and Networks", 4, "TCP"],
+        ["Automata Theory and Compiler Design", 3, "THEORY"],
+        ["Deep Learning Concepts and Architectures", 3, "TCP"],
+        ["Quantum Computing Fundamentals", 2, "THEORY"],
+        ["Mini Project", 3, "PRACTICAL"],
+        ["Independent Research / Extra Academic Activity", 1, "PRACTICAL"]
+      ],
+      [
+        ["Generative AI and Agentic Systems", 3, "THEORY"],
+        ["Cloud and Edge Computing", 4, "TCP"],
+        ["Internet of Things and Artificial Intelligence of Things", 4, "TCP"],
+        ["Program Minor 1", 3, "THEORY"],
+        ["Program Minor 2", 3, "THEORY"],
+        ["Capstone Project Phase 1", 4, "PRACTICAL"],
+        ["Mobile Application Development Laboratory", 2, "PRACTICAL"]
+      ],
+      [
+        ["Information Security and Cryptography", 4, "TCP"],
+        ["Distributed and Parallel Computing", 3, "THEORY"],
+        ["Program Minor 3", 3, "THEORY"],
+        ["Program Minor 4", 3, "THEORY"],
+        ["Program Minor 5", 2, "THEORY"],
+        ["Ability Enhancement Course", 2, "THEORY"],
+        ["Capstone Project Phase 2", 6, "PRACTICAL"],
+        ["Internship", 2, "PRACTICAL"]
+      ],
+      [
+        ["Program Minor – 6", 2, "THEORY"],
+        ["Program Minor – 7", 3, "THEORY"],
+        ["Capstone Project Phase 3", 2, "PRACTICAL"]
+      ]
+    ]
+  },
+  "mech25": {
+    "label": "Mechanical Engineering · 2025",
+    "source": "BTech Mechanical Engineering 2025.pdf",
+    "semesters": [
+      [
+        ["Matrices and Calculus", 4, "THEORY"],
+        ["Engineering Chemistry", 3, "TCP"],
+        ["Communicative English", 3, "TCP"],
+        ["Engineering Graphics", 3, "TCP"],
+        ["Engineering Mechanics", 3, "THEORY"],
+        ["Professional Ethics and Human Values", 2, "THEORY"],
+        ["Programming in Python for Data Science", 2, "TCP"],
+        ["Makers Space Laboratory", 2, "PRACTICAL"],
+        ["Extra academic activity", 1, "EAA"]
+      ],
+      [
+        ["Differential Equations and Complex Functions", 3, "THEORY"],
+        ["Technical Writing", 3, "TCP"],
+        ["Engineering Physics", 4, "TCP"],
+        ["Environmental Science", 2, "THEORY"],
+        ["Manufacturing Processes I", 4, "TCP"],
+        ["Fundamentals of Mechanical Engineering and Practices", 4, "TCP"],
+        ["Skill Enhancement Laboratory (Drone workshop)", 2, "PRACTICAL"],
+        ["Extra academic activity", 1, "EAA"]
+      ],
+      [
+        ["Statistics and Numerical Methods", 3, "TCP"],
+        ["Fluid Mechanics and Machinery", 3, "THEORY"],
+        ["Material Science and Engineering", 2, "THEORY"],
+        ["Mechanics of Solids", 3, "THEORY"],
+        ["Design Thinking, Innovation and Entrepreneurship", 3, "TCP"],
+        ["Engineering Thermodynamics", 4, "THEORY"],
+        ["Mechanics of Solids Laboratory", 1, "PRACTICAL"],
+        ["Fluid Mechanics Laboratory", 1, "PRACTICAL"],
+        ["Material Science Laboratory", 1, "PRACTICAL"]
+      ],
+      [
+        ["Manufacturing Processes II", 4, "TCP"],
+        ["Computer Aided Design and Manufacturing", 3, "TCP"],
+        ["Thermal Engineering", 4, "TCP"],
+        ["Kinematics of Machinery", 3, "THEORY"],
+        ["Industry 4.0", 2, "THEORY"],
+        ["Metrology and Measurements", 3, "TCP"],
+        ["Engine Assembling Workshop", 1, "PRACTICAL"]
+      ],
+      [
+        ["Dynamics of Machines", 4, "TCP"],
+        ["Mechatronics and Automation", 3, "TCP"],
+        ["Fundamentals of Heat Transfer", 4, "TCP"],
+        ["Design of Machine Elements", 3, "THEORY"],
+        ["Fundamentals of 3D Printing Techniques", 3, "THEORY"],
+        ["Introduction to AI and ML", 3, "THEORY"],
+        ["Matlab / R workshop", 1, "PRACTICAL"]
+      ],
+      [
+        ["Design of Mechanical Drives", 3, "THEORY"],
+        ["Finite Element Analysis and Simulation", 4, "TCP"],
+        ["Robot Technology", 4, "TCP"],
+        ["Automobile Engineering", 2, "THEORY"],
+        ["Lasers in Materials and Manufacturing", 3, "THEORY"],
+        ["Total Quality Management", 3, "THEORY"],
+        ["Capstone Project Phase 1", 4, "PRACTICAL"]
+      ],
+      [
+        ["Industrial Practices", 4, "TCP"],
+        ["Optimization Techniques", 3, "THEORY"],
+        ["Program minor 3", 3, "THEORY"],
+        ["Program Minor 4", 3, "THEORY"],
+        ["Program Minor 5", 2, "THEORY"],
+        ["Ability Enhancement Course", 2, "THEORY"],
+        ["Capstone Project Phase 2", 6, "PRACTICAL"],
+        ["Internship", 2, "PRACTICAL"]
+      ],
+      [
+        ["Program Minor - 6", 2, "THEORY"],
+        ["Program Minor -7", 3, "THEORY"],
+        ["Capstone Project Phase 3", 2, "PRACTICAL"]
+      ]
+    ]
+  }
+}

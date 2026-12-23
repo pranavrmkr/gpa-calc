@@ -1,10 +1,12 @@
 from math import ceil, isfinite
 
 
-def parse_score(value):
+def parse_score(value, total_marks=""):
     value = value.strip()
     if not value:
         return None
+    if total_marks and "/" not in value:
+        value = f"{value}/{total_marks}"
     try:
         if "/" in value:
             earned, total = (float(part.strip()) for part in value.split("/"))

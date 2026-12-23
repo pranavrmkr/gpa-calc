@@ -19,17 +19,34 @@ Open http://127.0.0.1:5000 in your browser. Debug mode is off by default.
 
 On macOS or Linux, activate with `source .venv/bin/activate` instead.
 
-## Semester 1 shortcut
+## Hosting on Netlify
 
-Click **+ Semester 1** near the top of the page to load the SNU Chennai B.Tech IT first-semester template supplied for this project. Assessment scores start blank, so you can enter marks straight away.
+Netlify hosts static sites and JavaScript/Go functions rather than Python WSGI servers, so `build_static.py` builds a standalone static version of the calculator into `dist/` powered by `static/js/static_app.js` and browser `localStorage` (while keeping the Flask + SQLite app intact for local use).
+
+- **Git-connected deploy**: Connect the repository to Netlify. `netlify.toml` runs `python build_static.py` with Python 3.12 and publishes `dist/`.
+- **Manual / CLI deploy**: Run `python build_static.py`, then deploy the `dist/` folder with Netlify Drop or `netlify deploy --prod --dir=dist`.
+
+## Semester presets
+
+In **Subjects & marks**, choose the B.Tech curriculum and semester, then click **Load semester**. The 16 supplied SNU Chennai PDFs each have eight presets in `curricula.json`. Both versions of the calculator use this file. Each entry lists the course title, credits and assessment template. The two 2025 AI & Data Science documents have different semester tables, so choose the version with a syllabus or the curriculum-only version to match your PDF.
+
+The calculator tracks one GPA at a time. Loading a different preset replaces all subjects, grades and unsaved edits. Saved grading and target settings carry over. Reloading the same preset fills in missing subjects and preserves edits. Rename minor or elective slots to match your choices. The lecture, tutorial and practical hours determine which editable assessment template is used. Check the weights for your classes, particularly projects and internships. Standalone Extra Academic Activity courses are excluded from GPA. Combined Independent Research / Extra Academic Activity slots are counted as research by default.
+
+The presets use individual course credits. In the AI & Data Science syllabus, semesters 3, 4 and 6 add up to 24, 20 and 25 credits even though the totals show 23, 19 and 23. CSE 2026 semester 1 adds up to 22 credits while the printed total is 21. Mechanical 2025 semester 6 has a shifted total row and its courses add up to 23 credits.
+
+### Information Technology 2025
+
+Semester 1 uses the original IT shortcut below. Semester 2 replaces the PDF’s AR/VR practical with Engineering Physics, a 3-credit theory course. Both semesters have 21 GPA credits and 1 EAA credit.
+
+Expand **Original IT shortcut** and click **+ Semester 1** to load the SNU Chennai B.Tech IT first-semester template supplied for this project. Assessment scores start blank, so you can enter marks straight away.
 
 | Subject | Credits | Assessments and weights |
 |---|---|---|
 | Mathematics I | 4 | CIA 1 10%, CIA 2 10%, Mid-Semester 30%, End-Semester 50% |
 | Electrical and Electronics Essentials for IT | 2 | CIA 1 10%, CIA 2 10%, Mid-Semester 30%, End-Semester 50% |
-| Communicative English | 3 | CIA 1 5%, CIA 2 5%, Mid-Semester Theory 20%, End-Semester Practical 30%, End-Semester Theory 40% |
-| Computational Thinking and Problem Solving with Python | 3 | CIA 1 5%, CIA 2 5%, Mid-Semester Theory 20%, End-Semester Practical 30%, End-Semester Theory 40% |
-| Introduction to Web Programming | 3 | CIA 1 5%, CIA 2 5%, Mid-Semester Theory 20%, End-Semester Practical 30%, End-Semester Theory 40% |
+| Communicative English | 3 | CIA 1 5%, CIA 2 5%, Mid-Semester Theory 20%, End-Semester Practical 40%, End-Semester Theory 30% |
+| Computational Thinking and Problem Solving with Python | 3 | CIA 1 5%, CIA 2 5%, Mid-Semester Theory 20%, End-Semester Practical 40%, End-Semester Theory 30% |
+| Introduction to Web Programming | 3 | CIA 1 5%, CIA 2 5%, Mid-Semester Theory 20%, End-Semester Practical 40%, End-Semester Theory 30% |
 | Professional Ethics and Human Values | 2 | CIA 1 10%, CIA 2 10%, Mid-Semester 30%, End-Semester 50% |
 | Open-Source Tools and Prompt Engineering | 2 | Internal Continuous Assessments 80%, End-Semester 20% |
 | Introduction to ARVR | 2 | Internal Continuous Assessments 80%, End-Semester 20% |
@@ -49,7 +66,7 @@ Default subject target: **81%**. Default target GPA: **9**. The initial pending-
 
 The interface uses a compact title and four menus. Subject editing and longer input help sit in expandable sections. The footer credits Pranav Ramkumar.
 
-- **Subjects & marks**: load Semester 1, add or edit subjects, and enter assessment scores. Open a subject card to work on it. Scores accept percentages or earned/total marks: `18/20` and `90` both mean 90%. Decimal marks such as `14.5/20` work too. Fractions keep their original entry for editing and show the converted percentage after saving. Leave pending scores blank; 0 counts as completed. Assessment weights within a subject must total 100%.
+- **Subjects & marks**: load a semester preset, add or edit subjects, and enter assessment scores. Open a subject card to work on it. Scores accept percentages or earned/total marks: `18/20` and `90` both mean 90%. Decimal marks such as `14.5/20` work too. Fractions keep their original entry for editing and show the converted percentage after saving. Leave pending scores blank; 0 counts as completed. Assessment weights within a subject must total 100%.
 - **Target planner**: set a final percentage separately for each subject. Blank targets use the default target from Settings. Saving a target immediately updates its plan; it also applies to GPA results and CSV exports.
 - **GPA calculator**: choose **Calculate GPA** after saving your marks to see actual and projected GPA and subject grades. **Download CSV** exports the results.
 - **Settings**: set the default subject target, expected score on pending assessments, target semester GPA, and grade bands. Clear saved data here when you want a fresh semester.
@@ -60,7 +77,7 @@ Save every form before calculating; unsaved input is not included. Changes inval
 
 ## Marks needed in an assessment
 
-In **Subjects & marks**, enter an optional **Total marks** for a pending assessment, such as 20 or 50, then save the row. An entry such as `14/20` also records the total automatically. A plain score is always a percentage even if a total is set.
+In **Subjects & marks**, enter an optional **Total marks** for a pending assessment, such as 20 or 50, then save the row. An entry such as `14/20` also records the total automatically. Enter 15 in **Score or marks** and 20 in **Total marks** to save 75%. Leave the total blank to enter a percentage. A fraction supplies its own total. For older entries saved as percentages with a separate total, check the values before saving again.
 
 The **Target planner** shows each subject's required average across its pending assessments, plus the required percentage and marks for each individual pending assessment. For example, a required 70% on an assessment out of 20 is shown as `14 / 20`.
 
@@ -135,15 +152,19 @@ The default grade scale can be replaced through the settings form. All subjects 
 
 ```text
 app.py                       Flask routes, settings, validation, and CSV export
+build_static.py              Builds the standalone static Netlify bundle in dist/
+netlify.toml                 Netlify build and redirect configuration
 storage.py                   SQLite-backed browser sessions
-semester_presets.py          SNU IT Semester 1 courses and assessment weights
+semester_presets.py          Curriculum loading and editable assessment templates
 calculations/gpa.py          Grade bands and semester GPA projections
 calculations/weighted_average.py  Required assessment marks
 templates/index.html         Calculator page
 templates/error.html         Request error page
 static/css/style.css         Responsive styles
 static/js/app.js             Menus and in-place form updates
+static/js/static_app.js      Client-side calculator engine for static Netlify hosting
 tests/ui.test.cjs            JavaScript interaction checks with a simulated DOM
+tests/static_app.test.cjs    Client-side calculator, CSV, and storage tests
 tests/                       Calculation, route, storage, and workflow tests
 .github/workflows/tests.yml  Automated tests on pushes and pull requests
 pytest.ini                   Test discovery and temporary file settings
@@ -155,7 +176,7 @@ requirements.txt             Pinned dependencies
 ```powershell
 python -m pytest -q
 python -m pip check
-node --test tests/ui.test.cjs
+node --test tests/ui.test.cjs tests/static_app.test.cjs
 ```
 
 The suite covers required marks, invalid inputs, custom grade bands, final versus projected GPA, subject and assessment edits, stale result clearing, SQLite persistence and expiry, browser isolation, large saved semesters, CSV output, CSRF protection, missing records, the full add/save/calculate/export/clear workflow, Semester 1 loading without duplicates or lost edits, and EAA exclusion from every GPA calculation. Temporary test databases live under `.pytest_cache/tmp`.

@@ -20,7 +20,7 @@ function environment({ error = null, fail = false, wait = null } = {}) {
         const detail = element({ id: "subject-1", open: !saved,
             getBoundingClientRect() { return { top: saved ? -240 : -250 }; } });
         const root = {
-            id: "calculator", replaceWith(next) { state = next.state; replaced = true; },
+            id: "calculator", dataset: {}, replaceWith(next) { state = next.state; replaced = true; },
             querySelector(selector) { return selector === ".error-card" && error ? { textContent: error } : null; },
         };
         const forms = ["/save", "/other"].map(action => {
@@ -146,4 +146,14 @@ test("clear discards other forms' unsaved drafts", async () => {
     env.old.forms[0].getAttribute = () => "/clear";
     await env.submit();
     assert.equal(env.next.forms[1].elements[0].value, "70");
+});
+
+test("changing presets discards drafts and open cards even when IDs repeat", async () => {
+    const env = environment();
+    env.old.forms[0].getAttribute = () => "/semester";
+    env.old.root.dataset.preset = "it25-1";
+    env.next.root.dataset.preset = "it25-2";
+    await env.submit();
+    assert.equal(env.next.forms[1].elements[0].value, "70");
+    assert.equal(env.next.detail.open, false);
 });

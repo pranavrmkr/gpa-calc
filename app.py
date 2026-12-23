@@ -5,7 +5,7 @@ import secrets
 from math import isfinite
 from pathlib import Path
 from storage import SQLiteSessions
-from semester_presets import add_semester_one, split_tcp_cias
+from semester_presets import COURSES, CURRICULA, add_courses, split_tcp_cias
 from calculations.weighted_average import parse_score, assessment_plan
 
 from flask import Flask, render_template, request, redirect, url_for, session, abort, Response
@@ -87,6 +87,7 @@ def home():
             plans[subject["id"]] = {"error": str(error)}
     return render_template(
         "index.html",
+        curricula=CURRICULA,
         subjects=session.get("subjects", []),
         plans=plans,
         target=session.get("target", 81),
@@ -138,13 +139,48 @@ def subject_target(subject_id):
     return redirect(url_for("home"))
 
 
+@app.post("/semester")
+def add_semester():
+    program = request.form.get("program")
+    semester = request.form.get("semester", type=int)
+    if program not in CURRICULA or semester is None or not 1 <= semester <= 8:
+        session["error"] = "Choose a curriculum and semester."
+        return redirect(url_for("home"))
+    curriculum = CURRICULA[program]
+    courses = curriculum["semesters"][semester - 1]
+    return load_preset(program, semester, courses, curriculum["label"])
+
+
 @app.post("/semester-1")
 def semester_one():
-    subjects, added = add_semester_one(session.get("subjects", []))
+    return load_preset("it25", 1, COURSES, CURRICULA["it25"]["label"])
+
+
+def load_preset(program, semester, courses, label):
+    preset = {"program": program, "semester": semester}
+    revision = CURRICULA[program].get("revisions", {}).get(str(semester))
+    if revision:
+        preset["revision"] = revision
+    current = session.get("subjects", [])
+    previous = session.get("preset")
+    same = previous == preset
+    prefix = f"snu-{program}-sem{semester}"
+    if program == "it25" and semester == 1:
+        # Keep the original shortcut's subject keys and saved edits.
+        prefix = "snu-it-sem1"
+        if previous is None:
+            same = any(s.get("preset_key", "").startswith(prefix + "-") for s in current)
+        elif previous.get("program") == "it":
+            same = True
+    subjects, added = add_courses(current if same else [], courses, prefix)
     session["subjects"] = subjects
+    session["preset"] = preset
     invalidate_results()
-    session["notice"] = (f"Added {added} Semester 1 courses. Existing courses and scores were kept."
-                         if added else "Semester 1 courses are already added. Your scores were kept.")
+    if same:
+        session["notice"] = (f"Added {added} missing courses. Existing scores were kept."
+                             if added else "All courses are already added. Your scores were kept.")
+    else:
+        session["notice"] = f"Loaded {label}, semester {semester} with {added} courses and blank marks."
     return redirect(url_for("home"))
 
 
@@ -264,8 +300,8 @@ def update_assessment(subject_id, assessment_id):
 
         score_input = request.form.get("score", "").strip()
 
-        score = parse_score(score_input)
         total_input = request.form.get("max_marks", "").strip()
+        score = parse_score(score_input, total_input)
         max_marks = float(total_input) if total_input else None
         if "/" in score_input:
             max_marks = float(score_input.split("/")[1].strip())

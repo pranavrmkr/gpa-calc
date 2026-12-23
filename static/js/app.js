@@ -23,9 +23,22 @@ document.addEventListener("click", event => {
     if (!link) return;
     event.preventDefault();
     activateTab(link.dataset.tab, true);
+    if (link.dataset.totalFor) {
+        const row = document.getElementById(link.dataset.totalFor);
+        if (!row) return;
+        row.closest("details").open = true;
+        const total = row.querySelector('[name="max_marks"]');
+        total.focus({ preventScroll: true });
+        total.scrollIntoView({ block: "center" });
+    }
 });
 document.addEventListener("keydown", event => {
     const link = event.target.closest(".menu [data-tab]");
+    if (link && event.key === " ") {
+        event.preventDefault();
+        activateTab(link.dataset.tab, true);
+        return;
+    }
     if (!link || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
     const links = [...document.querySelectorAll(".menu [data-tab]")];
@@ -33,24 +46,30 @@ document.addEventListener("keydown", event => {
     const next = event.key === "Home" ? 0 : event.key === "End" ? links.length - 1
         : (index + (event.key === "ArrowRight" ? 1 : -1) + links.length) % links.length;
     activateTab(links[next].dataset.tab, true);
-    links[next].focus({ preventScroll: true });
+    links[next].focus();
 });
 window.addEventListener("hashchange", () => activateTab(location.hash.slice(1)));
 activateTab(location.hash.slice(1));
 
 let saving = false;
 
-function showStatus(message, isError = false) {
+function showStatus(message, isError = false, form = null) {
     let status = document.getElementById("save-status");
     if (!status) {
         status = document.createElement("div");
         status.id = "save-status";
-        status.setAttribute("aria-live", "polite");
+        status.setAttribute("aria-atomic", "true");
         document.body.append(status);
     }
     status.className = isError ? "save-status is-error" : "save-status";
     status.setAttribute("role", isError ? "alert" : "status");
+    if (form && window.matchMedia?.("(max-width: 760px)").matches) {
+        form.append(status);
+    }
+    status.hidden = false;
     status.textContent = message;
+    window.clearTimeout?.(status.hideTimer);
+    if (!isError && status.parentElement === document.body) status.hideTimer = window.setTimeout?.(() => { status.hidden = true; }, 4000);
 }
 
 function captureDrafts(excludeForm = null) {
@@ -112,23 +131,26 @@ document.addEventListener("submit", async event => {
         const focused = document.activeElement;
         const focusAction = focused?.form?.getAttribute("action") || action;
         const focusedName = focused?.name;
-        const drafts = action === "/clear" && !error ? [] : captureDrafts(error ? null : form);
-        document.getElementById("calculator").replaceWith(next);
+        const calculator = document.getElementById("calculator");
+        const reset = !error && (action === "/clear" || calculator.dataset.preset !== next.dataset.preset);
+        const drafts = reset ? [] : captureDrafts(error ? null : form);
+        calculator.replaceWith(next);
         for (const detail of document.querySelectorAll("details")) {
-            if (details.has(detail.id)) detail.open = details.get(detail.id);
+            if (!reset && details.has(detail.id)) detail.open = details.get(detail.id);
         }
         restoreDrafts(drafts);
         activateTab(activeTab);
         const updatedForm = [...document.forms].find(item => item.getAttribute("action") === focusAction);
         const focusTarget = focusedName ? updatedForm?.elements.namedItem(focusedName) : updatedForm?.querySelector("button");
-        focusTarget?.focus({ preventScroll: true });
+        const fallback = anchorId && document.getElementById(anchorId)?.querySelector?.("summary");
+        (focusTarget || fallback || document.getElementById("menu-" + activeTab))?.focus({ preventScroll: true });
         const updatedAnchor = anchorId ? document.getElementById(anchorId) : null;
         const offset = updatedAnchor ? updatedAnchor.getBoundingClientRect().top - anchorTop : 0;
         window.scrollTo({ top: oldScroll + offset, behavior: "instant" });
         const notice = next.querySelector(".notice-card")?.textContent.trim();
-        showStatus(error || notice || (operation.includes("Delete") ? "Deleted." : operation.includes("Calculate") ? "GPA updated." : "Saved."), Boolean(error));
+        showStatus(error || notice || (operation.includes("Delete") ? "Deleted." : operation.includes("Calculate") ? "GPA updated." : "Saved."), Boolean(error), updatedForm);
     } catch (error) {
-        showStatus(error.message || "Couldn't confirm the save. Your input is still here; check your connection before trying again.", true);
+        showStatus(error.message || "Couldn't confirm the save. Your input is still here; check your connection before trying again.", true, form);
     } finally {
         for (const [button, disabled] of buttons) button.disabled = disabled;
         for (const [field, disabled] of fields) field.disabled = disabled;

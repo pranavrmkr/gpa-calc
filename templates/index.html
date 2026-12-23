@@ -11,7 +11,7 @@
     <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
 </head>
 <body>
-<main class="container" id="calculator">
+<main class="container" id="calculator" data-preset="{{ session.get('preset', {}) | tojson | forceescape }}">
     <header class="page-header">
         <h1>SNU GPA Calculator</h1>
     </header>
@@ -21,7 +21,7 @@
         <a href="#gpa" data-tab="gpa">GPA calculator</a>
         <a href="#settings" data-tab="settings">Settings</a>
     </nav>
-    <div id="feedback" aria-live="polite">
+    <div id="feedback">
         {% if session.get('error') %}<div class="error-card" role="alert">{{ session.get('error') }}</div>{% endif %}
         {% if session.get('notice') %}<div class="notice-card" role="status">{{ session.get('notice') }}</div>{% endif %}
     </div>
@@ -31,15 +31,34 @@
             <span class="count-label">{{ subjects | length }} subjects</span>
         </div>
         <section class="card semester-preset">
-            <div><h3>B.Tech IT / Semester 1</h3>
-            <p class="muted">9 courses / 21 GPA credits + 1 EAA credit</p></div>
-            <form action="{{ url_for('semester_one') }}" method="POST">{{ csrf() }}<button class="primary-button">+ Semester 1</button></form>
+            <div><h3>Semester presets</h3>
+            <p class="muted">Loading a different preset clears all subjects, marks and unsaved edits. Your saved settings stay the same.</p></div>
+            <form action="/semester" method="POST" class="form-row">{{ csrf() }}
+                <label class="grow">B.Tech curriculum<select name="program" required>
+                    <option value="">Choose a program and year</option>
+                    {% for key, item in curricula.items() %}
+                    <option value="{{ key }}" {% if session.get('preset', {}).get('program') == key %}selected{% endif %}>{{ item.label }}</option>
+                    {% endfor %}
+                </select></label>
+                <label>Semester<select name="semester" required>
+                    {% for number in range(1, 9) %}
+                    <option value="{{ number }}" {% if session.get('preset', {}).get('semester') == number %}selected{% endif %}>Semester {{ number }}</option>
+                    {% endfor %}
+                </select></label>
+                <button class="primary-button">Load semester</button>
+            </form>
+            <details id="original-it"><summary>Original IT shortcut</summary>
+                <form action="/semester-1" method="POST" class="form-row">{{ csrf() }}
+                    <span class="muted">IT with AR/VR · 21 GPA credits + 1 EAA credit</span>
+                    <button class="secondary-button">+ Semester 1</button>
+                </form>
+            </details>
         </section>
         <details class="card" id="new-subject" {% if not subjects %}open{% endif %}>
             <summary>Add subject</summary>
             <form action="{{ url_for('add_subject') }}" method="POST" class="form-row">{{ csrf() }}
                 <label class="grow">Subject name<input name="subject" placeholder="Subject name" required></label>
-                <label>Credits<input type="number" name="credits" min="0.01" step="any" placeholder="Credits" required></label>
+                <label>Credits<input type="number" inputmode="decimal" name="credits" min="0.01" step="any" placeholder="Credits" required></label>
                 <button class="primary-button">+ Add Subject</button>
             </form>
         </details>
@@ -51,10 +70,10 @@
             <div class="subject-tools">
                 <form action="{{ url_for('update_subject', subject_id=subject.id) }}" method="POST" class="form-row grow">{{ csrf() }}
                     <label class="grow">Subject name<input name="subject" value="{{ subject.name }}" required></label>
-                    <label>Credits<input type="number" name="credits" min="0.01" step="any" value="{{ subject.credits }}" required></label>
-                    <button class="secondary-button">Save Subject</button>
+                    <label>Credits<input type="number" inputmode="decimal" name="credits" min="0.01" step="any" value="{{ subject.credits }}" required></label>
+                    <button class="secondary-button" aria-label="Save Subject for {{ subject.name }}">Save Subject</button>
                 </form>
-                <form action="{{ url_for('delete_subject', subject_id=subject.id) }}" method="POST">{{ csrf() }}<button class="delete-button">Delete Subject</button></form>
+                <form action="{{ url_for('delete_subject', subject_id=subject.id) }}" method="POST">{{ csrf() }}<button class="delete-button" aria-label="Delete Subject for {{ subject.name }}">Delete Subject</button></form>
             </div>
             </details>
             {% if not subject.get('is_cgpa_counted', true) %}
@@ -62,28 +81,28 @@
             {% else %}
                 <p class="muted">Total weight: {{ subject.assessments | sum(attribute='weight') | round(2) }}% / 100%</p>
                 {% for assessment in subject.assessments %}
-                <div class="assessment-row" id="assessment-{{ subject.id }}-{{ assessment.id }}">
+                <div class="assessment-row" role="group" aria-label="{{ assessment.name }} in {{ subject.name }}" id="assessment-{{ subject.id }}-{{ assessment.id }}">
                     <form action="{{ url_for('update_assessment', subject_id=subject.id, assessment_id=assessment.id) }}" method="POST" class="assessment-form">{{ csrf() }}
                         <label class="grow">Assessment<input name="assessment" value="{{ assessment.name }}" required></label>
-                        <label>Weight %<input type="number" name="weight" min="0" max="100" step="0.01" value="{{ assessment.weight }}" required></label>
-                        <label>Score or marks<input type="text" name="score" placeholder="70 or 14/20" value="{{ assessment.get('score_input', assessment.score if assessment.score is not none else '') }}"></label>
-                        <label>Total marks<input type="number" name="max_marks" min="0.01" step="any" placeholder="e.g. 20" value="{{ assessment.get('max_marks') if assessment.get('max_marks') is not none else '' }}"></label>
-                        <button class="secondary-button">Save</button>
-                        {% if assessment.score is not none %}<span class="score-percentage">{{ assessment.score | round(2) }}%</span>{% endif %}
+                        <label>Weight %<input type="number" inputmode="decimal" name="weight" min="0" max="100" step="0.01" value="{{ assessment.weight }}" required></label>
+                        <label>Score or marks<input type="text" name="score" inputmode="decimal" autocomplete="off" placeholder="15 or 15/20" value="{{ assessment.get('score_input', assessment.score if assessment.score is not none else '') }}"></label>
+                        <label>Total marks<input type="number" inputmode="decimal" name="max_marks" min="0.01" step="any" placeholder="e.g. 20" value="{{ assessment.get('max_marks') if assessment.get('max_marks') is not none else '' }}"></label>
+                        <button class="secondary-button" aria-label="Save {{ assessment.name }} in {{ subject.name }}">Save</button>
+                        {% if assessment.score is not none %}<span class="score-percentage">Score {{ assessment.score | round(2) }}%</span>{% endif %}
                     </form>
-                    <form action="{{ url_for('delete_assessment', subject_id=subject.id, assessment_id=assessment.id) }}" method="POST">{{ csrf() }}<button class="delete-button" aria-label="Delete {{ assessment.name }}">Delete</button></form>
+                    <form action="{{ url_for('delete_assessment', subject_id=subject.id, assessment_id=assessment.id) }}" method="POST">{{ csrf() }}<button class="delete-button" aria-label="Delete {{ assessment.name }} in {{ subject.name }}">Delete</button></form>
                 </div>
                 {% else %}<p>No assessments added.</p>{% endfor %}
                 <details class="input-help" id="marks-help-{{ subject.id }}"><summary>Marks entry help</summary>
-                    <p>Enter 14/20 or 70 for 70%. Leave pending scores blank. Total marks is optional; add it to see required marks in the target planner.</p>
+                    <p>Enter 15 and 20 in the two boxes, or type 15/20 for 75%. For a percentage, leave Total marks blank. For a pending assessment, enter only the total.</p>
                 </details>
                 <form action="{{ url_for('add_assessment', subject_id=subject.id) }}" method="POST" class="form-row">{{ csrf() }}
                     <label class="grow">New assessment<input name="assessment" placeholder="Assessment name" required></label>
-                    <button class="secondary-button">+ Add Assessment</button>
+                    <button class="secondary-button" aria-label="+ Add Assessment for {{ subject.name }}">+ Add Assessment</button>
                 </form>
             {% endif %}
         </details>
-        {% else %}<div class="empty-state">Add Semester 1 or create a subject to get started.</div>{% endfor %}
+        {% else %}<div class="empty-state">Add a semester or create a subject to get started.</div>{% endfor %}
     </section>
 
     <section id="targets" data-panel aria-labelledby="targets-heading">
@@ -96,8 +115,8 @@
         <article class="card" id="target-{{ subject.id }}">
             <h3>{{ subject.name }}</h3>
             <form action="{{ url_for('subject_target', subject_id=subject.id) }}" method="POST" class="form-row">{{ csrf() }}
-                <label>Your target percentage<input type="number" name="target" min="0" max="100" step="0.01" value="{{ subject.get('target', '') }}" placeholder="Default: {{ target }}"></label>
-                <button class="primary-button">Update target</button>
+                <label>Your target percentage<input type="number" inputmode="decimal" name="target" min="0" max="100" step="0.01" value="{{ subject.get('target', '') }}" placeholder="Default: {{ target }}"></label>
+                <button class="primary-button" aria-label="Update target for {{ subject.name }}">Update target</button>
                 <span class="muted">Blank uses the default of {{ target }}%.</span>
             </form>
             {% if plan.error %}<p class="inline-error">{{ plan.error }} <a href="#subjects" data-tab="subjects">Check assessments</a>.</p>
@@ -107,9 +126,9 @@
                 {% elif plan.status == 'impossible' %}<p class="inline-error">Target is mathematically unreachable.</p>
                 {% else %}<p>Required average on remaining assessments: <strong>{{ plan.required_marks }}%</strong></p>{% endif %}
                 {% if plan.assessments %}
-                <div class="table-wrap"><table><caption>Marks needed in each pending assessment</caption><thead><tr><th>Assessment</th><th>Required percentage</th><th>Required marks</th></tr></thead><tbody>
+                <div class="table-wrap"><table><caption>Marks needed in each pending assessment</caption><thead><tr><th scope="col">Assessment</th><th scope="col">Goal %</th><th scope="col">Marks</th></tr></thead><tbody>
                     {% for row in plan.assessments %}<tr><td>{{ row.name }}</td>
-                    {% if row.possible %}<td>{{ row.percentage }}%</td><td>{% if row.total %}{{ row.marks }} / {{ row.total }}{% else %}Add total marks in Subjects &amp; marks{% endif %}</td>
+                    {% if row.possible %}<td>{{ row.percentage }}%</td><td>{% if row.total %}{{ row.marks }} / {{ row.total }}{% else %}<a href="#assessment-{{ subject.id }}-{{ row.id }}" data-tab="subjects" data-total-for="assessment-{{ subject.id }}-{{ row.id }}" aria-label="Add total marks for {{ row.name }} in {{ subject.name }}">Add total</a>{% endif %}</td>
                     {% else %}<td colspan="2">Not possible with the other pending scores at {{ pending_score }}%</td>{% endif %}</tr>{% endfor %}
                 </tbody></table></div>
                 {% else %}<p>No pending assessments with a positive weight.</p>{% endif %}
@@ -150,12 +169,12 @@
     <section id="settings" data-panel aria-labelledby="settings-heading">
         <div class="panel-heading"><h2 id="settings-heading">Settings</h2></div>
         <section class="card"><h3>Default subject target</h3><p>Used by subjects without their own target.</p>
-            <form action="{{ url_for('set_target') }}" method="POST" class="form-row">{{ csrf() }}<label>Target percentage<input type="number" name="target" min="0" max="100" step="0.01" value="{{ target }}" required></label><button class="primary-button">Save Target</button></form>
+            <form action="{{ url_for('set_target') }}" method="POST" class="form-row">{{ csrf() }}<label>Target percentage<input type="number" inputmode="decimal" name="target" min="0" max="100" step="0.01" value="{{ target }}" required></label><button class="primary-button">Save Target</button></form>
         </section>
         <section class="card"><h3>Grading and projections</h3><p>Final marks round to the nearest whole number, then use your grading scale. The default is the supplied SNU grading system.</p>
             <form action="{{ url_for('settings') }}" method="POST">{{ csrf() }}
-                <div class="form-row"><label class="grow">Expected score on pending assessments (%)<input type="number" name="pending_score" min="0" max="100" step="0.01" value="{{ pending_score }}" required></label>
-                <label class="grow">Target semester GPA<input type="number" name="target_gpa" min="0" step="0.01" value="{{ target_gpa }}" required></label></div>
+                <div class="form-row"><label class="grow">Expected score on pending assessments (%)<input type="number" inputmode="decimal" name="pending_score" min="0" max="100" step="0.01" value="{{ pending_score }}" required></label>
+                <label class="grow">Target semester GPA<input type="number" inputmode="decimal" name="target_gpa" min="0" step="0.01" value="{{ target_gpa }}" required></label></div>
                 <label>Grade bands: minimum percentage, grade, points<textarea name="scale" rows="8" required>{% for minimum, grade, points in scale %}{{ minimum }}, {{ grade }}, {{ points }}{{ '\n' }}{% endfor %}</textarea></label>
                 <button class="primary-button">Save Settings</button>
             </form>

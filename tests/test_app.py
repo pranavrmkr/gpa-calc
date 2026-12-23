@@ -241,7 +241,7 @@ def test_semester_one_loads_courses_and_can_calculate(client):
         assert len(subjects) == 9
         assert sum(s["credits"] for s in subjects if s["is_cgpa_counted"]) == 21
         assert [a["weight"] for a in subjects[0]["assessments"]] == [10, 10, 30, 50]
-        assert [a["weight"] for a in subjects[2]["assessments"]] == [5, 5, 20, 30, 40]
+        assert [a["weight"] for a in subjects[2]["assessments"]] == [5, 5, 20, 40, 30]
         assert [a["weight"] for a in subjects[6]["assessments"]] == [80, 20]
         assert subjects[8]["name"] == "Introduction to ARVR"
         assert subjects[8]["credits"] == 2
@@ -259,8 +259,8 @@ def test_semester_one_loads_courses_and_can_calculate(client):
 
 
 def test_semester_one_repeat_keeps_edits_and_settings(client):
-    seed_subject(client)
     client.post("/semester-1")
+    client.post("/add-subject", data={"subject": "Math", "credits": "4"})
     client.post("/update-assessment/2/1", data={"weight": "10", "score": "77"})
     client.post("/update-subject/2", data={"subject": "My Maths", "credits": "4"})
     with client.session_transaction() as session:
@@ -270,7 +270,7 @@ def test_semester_one_repeat_keeps_edits_and_settings(client):
     assert b"already added" in response.data
     with client.session_transaction() as session:
         assert len(session["subjects"]) == 10
-        assert session["subjects"][0]["name"] == "Math"
+        assert session["subjects"][-1]["name"] == "Math"
         assert session["subjects"][1]["name"] == "My Maths"
         assert session["subjects"][1]["assessments"][0]["score"] == 77
         assert session["scale"][0] == [50, "Pass", 4]
@@ -425,3 +425,102 @@ def test_saved_tcp_combined_score_splits_without_changing_contribution(client):
         assert sum(row["weight"] for row in rows) == 100
         assert sum(row["weight"] * row["score"] / 100 for row in rows[:2]) == 7
         assert rows[1]["score_input"] == "14/20"
+
+
+@pytest.mark.parametrize("earned,total,expected", [
+    ("15", "20", 75), ("14.5", "20", 72.5), ("0", "20", 0),
+    ("150", "200", 75), ("15/20", "50", 75), ("15", "", 15),
+])
+def test_score_with_optional_total(client, earned, total, expected):
+    seed_subject(client)
+    client.post("/update-assessment/1/1", data={"weight": "40", "score": earned, "max_marks": total})
+    with client.session_transaction() as session:
+        row = session["subjects"][0]["assessments"][0]
+        assert row["score"] == expected
+        assert row["score_input"] == earned
+        assert row["max_marks"] == (20 if "/" in earned else float(total) if total else None)
+
+
+def test_over_total_keeps_previous_score(client):
+    seed_subject(client)
+    response = client.post("/update-assessment/1/1", data={
+        "weight": "40", "score": "21", "max_marks": "20"}, follow_redirects=True)
+    assert b"cannot exceed" in response.data
+    with client.session_transaction() as session:
+        assert session["subjects"][0]["assessments"][0]["score"] == 75
+
+
+def test_curriculum_form_preserves_edits_and_rejects_invalid_selection(client):
+    data = {"program": "it25", "semester": "2"}
+    response = client.post("/semester", data=data, follow_redirects=True)
+    assert b"Introduction to AR/VR" not in response.data
+    with client.session_transaction() as session:
+        physics = next(s for s in session["subjects"] if s["name"] == "Engineering Physics")
+        assert physics["credits"] == 3 and physics["schema"] == "THEORY"
+        assert sum(s["credits"] for s in session["subjects"] if s["is_cgpa_counted"]) == 21
+    assert b"Mathematics II" in response.data
+    client.post("/update-assessment/1/1", data={"weight": "10", "score": "15", "max_marks": "20"})
+    client.post("/semester", data=data)
+    for invalid in [{"semester": "0"}, {"program": "unknown"}, {"semester": "9"}]:
+        response = client.post("/semester", data=data | invalid, follow_redirects=True)
+        assert b"Choose a curriculum" in response.data
+    with client.session_transaction() as session:
+        assert len(session["subjects"]) == 9
+        assert session["subjects"][0]["assessments"][0]["score"] == 75
+        assert not session["subjects"][-1]["is_cgpa_counted"]
+
+
+def test_all_curriculum_semesters_can_calculate():
+    from calculations.gpa import semester_summary
+    from semester_presets import CURRICULA, add_courses
+
+    assert len(CURRICULA) == 16
+    for key, curriculum in CURRICULA.items():
+        assert len(curriculum["semesters"]) == 8
+        for number, courses in enumerate(curriculum["semesters"], 1):
+            subjects, added = add_courses([], courses, f"snu-{key}-sem{number}")
+            assert added == len(courses) > 0
+            assert semester_summary(subjects)["projected_gpa"] == 9
+
+
+def test_switch_preset_resets_subjects_and_results(client):
+    from semester_presets import COURSES, CURRICULA
+
+    client.post("/semester", data={"program": "it25", "semester": 1})
+    for program, semester in [("cse25", 1), ("cse25", 2), ("it", 1), ("it25", 2)]:
+        client.post("/add-subject", data={"subject": "Custom", "credits": 2})
+        client.post("/update-assessment/1/1", data={"weight": "10", "score": "15", "max_marks": "20"})
+        client.post("/calculate")
+        if program == "it":
+            client.post("/semester-1")
+            courses = COURSES
+        else:
+            client.post("/semester", data={"program": program, "semester": semester})
+            courses = CURRICULA[program]["semesters"][semester - 1]
+        with client.session_transaction() as session:
+            assert [s["name"] for s in session["subjects"]] == [c[0] for c in courses]
+            assert all(a["score"] is None and "max_marks" not in a
+                       for s in session["subjects"] for a in s["assessments"])
+            assert "summary" not in session and "results" not in session
+
+
+def test_it_picker_matches_original_and_preserves_shortcut_scores(client):
+    client.post("/semester-1")
+    client.post("/update-assessment/1/1", data={"weight": "10", "score": "80"})
+    client.post("/semester", data={"program": "it25", "semester": 1})
+    with client.session_transaction() as session:
+        subjects = session["subjects"]
+        assert len(subjects) == 9
+        assert subjects[0]["assessments"][0]["score"] == 80
+        assert subjects[-1]["name"] == "Introduction to ARVR"
+        assert all("Physics" not in s["name"] for s in subjects)
+
+
+def test_accessible_assessment_controls_and_planner_link(client):
+    seed_subject(client)
+    html = client.get("/").get_data(as_text=True)
+    assert 'aria-label="Save Final in Math"' in html
+    assert 'aria-label="Delete Final in Math"' in html
+    assert 'name="score" inputmode="decimal"' in html
+    assert 'data-total-for="assessment-1-2"' in html
+    assert 'data-total-for="assessment-1-1"' not in html
