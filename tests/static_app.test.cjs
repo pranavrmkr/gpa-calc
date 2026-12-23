@@ -223,3 +223,22 @@ test("assessment controls and planner shortcuts identify the subject and row", (
     assert.match(html, /name="score" inputmode="decimal"/);
     assert.match(html, /data-total-for="assessment-1-1" aria-label="Add total marks for CIA 1 in Mathematics I"/);
 });
+
+test("subject planner updates after saving, restores defaults and skips EAA", () => {
+    let state = app.createInitialState();
+    const submit = (action, data) => {
+        state = app.applyAction(state, action, makeFormData(data)).state;
+    };
+    submit("/semester-1", {});
+    submit("/subject-target/1", { target: "85" });
+    submit("/update-assessment/1/1", { weight: "10", score: "15", max_marks: "20" });
+    const html = app.renderCalculatorHtml(state);
+    const first = html.split('id="subject-1"')[1].split('id="subject-2"')[0];
+    assert.match(first, /id="target-1"/);
+    assert.match(first, /86\.11%/);
+    assert.match(first, /id="breakdown-1"/);
+    assert.match(first, /How to enter marks/);
+    assert.doesNotMatch(html, /id="target-8"|data-tab="targets"/);
+    submit("/subject-target/1", { target: "" });
+    assert.match(app.renderCalculatorHtml(state), /81\.67%/);
+});

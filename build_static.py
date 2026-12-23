@@ -1,3 +1,4 @@
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -19,6 +20,10 @@ def build_static(output_dir: Path = DIST) -> Path:
     shutil.copy2(ROOT / "static" / "css" / "style.css", output_dir / "css" / "style.css")
     shutil.copy2(ROOT / "static" / "js" / "static_app.js", output_dir / "js" / "static_app.js")
 
+    def asset_url(path):
+        version = hashlib.sha256((output_dir / path).read_bytes()).hexdigest()[:12]
+        return f"/{path}?v={version}"
+
     defaults_json = json.dumps(
         {
             "schemas": SCHEMAS,
@@ -35,9 +40,9 @@ def build_static(output_dir: Path = DIST) -> Path:
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SNU GPA Calculator</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="{asset_url('css/style.css')}">
     <script>window.__GPA_DEFAULTS__ = {defaults_json};</script>
-    <script src="/js/static_app.js" defer></script>
+    <script src="{asset_url('js/static_app.js')}" defer></script>
 </head>
 <body>
 <main class="container" id="calculator">

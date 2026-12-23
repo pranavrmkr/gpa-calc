@@ -735,20 +735,70 @@
         const results = state.results || {};
         const summary = state.summary || null;
 
-        const plans = {};
-        for (const subject of subjects) {
-            if (subject.is_cgpa_counted === false) continue;
-            try {
-                plans[subject.id] = assessmentPlan(subject.assessments, subject.target ?? target, pendingScore);
-            } catch (error) {
-                plans[subject.id] = { error: error.message };
-            }
-        }
-
         const feedbackHtml = [
             state.error ? `<div class="error-card" role="alert">${escapeHtml(state.error)}</div>` : "",
             state.notice ? `<div class="notice-card" role="status">${escapeHtml(state.notice)}</div>` : "",
         ].join("");
+
+        function renderPlanner(subject) {
+            let plan;
+            try {
+                plan = assessmentPlan(subject.assessments, subject.target ?? target, pendingScore);
+            } catch (error) {
+                plan = { error: error.message };
+            }
+            const header = `<section class="planner" id="target-${subject.id}" aria-label="Target planner for ${escapeHtml(subject.name)}">
+                    <div class="help-heading">
+                        <h3>Target planner</h3>
+                        <details class="hint" id="goal-help-${subject.id}">
+                            <summary>How it works</summary>
+                            <div class="bubble">
+                                <p>Enter the final percentage you want for this subject and choose <strong>Update target</strong>. Clear the field and update to use the default of ${target}%.</p>
+                                <p>Save each score below. The planner uses the remaining assessment weights to show the average you need. Open the breakdown to check one exam at a time.</p>
+                            </div>
+                        </details>
+                    </div>
+                    <form action="/subject-target/${subject.id}" method="POST" class="goal-form">
+                        <label>Final target (%)<input type="number" inputmode="decimal" name="target" min="0" max="100" step="0.01" value="${escapeHtml(subject.target ?? "")}" placeholder="Default ${target}%"></label>
+                        <button class="primary-button" aria-label="Update target for ${escapeHtml(subject.name)}">Update target</button>
+                    </form>
+                    <p class="draft-note" role="status">This plan uses saved values. Save your edits to refresh it.</p>`;
+            if (plan.error) {
+                return `${header}<p class="muted">${escapeHtml(plan.error)}</p></section>`;
+            }
+            const status = plan.status === "achieved"
+                ? `<p class="success-text">You’ve reached your ${plan.target}% target.</p>`
+                : plan.status === "impossible"
+                    ? `<p class="inline-error">Your ${plan.target}% target is out of reach. The highest possible score is <strong>${plan.maximum_possible}%</strong>.</p>`
+                    : `<p>For a final score of <strong>${plan.target}%</strong>, you need a weighted average of <strong>${plan.required_marks}%</strong> on the remaining assessments.</p>`;
+
+            const tableHtml =
+                plan.assessments && plan.assessments.length
+                    ? `<div class="table-wrap"><table><caption>Marks needed in each pending assessment</caption><thead><tr><th scope="col">Assessment</th><th scope="col">Goal %</th><th scope="col">Marks</th></tr></thead><tbody>
+                      ${plan.assessments
+                          .map(row => {
+                              if (row.possible) {
+                                  const marksText = row.total
+                                      ? `${row.marks} / ${row.total}`
+                                      : `<a href="#assessment-${subject.id}-${row.id}" data-tab="subjects" data-total-for="assessment-${subject.id}-${row.id}" aria-label="Add total marks for ${escapeHtml(row.name)} in ${escapeHtml(subject.name)}">Add total</a>`;
+                                  return `<tr><td>${escapeHtml(row.name)}</td><td>${row.percentage}%</td><td>${marksText}</td></tr>`;
+                              }
+                              return `<tr><td>${escapeHtml(row.name)}</td><td colspan="2">Not possible with the other pending scores at ${pendingScore}%</td></tr>`;
+                          })
+                          .join("")}
+                      </tbody></table></div>`
+                    : "<p>No pending assessments with a positive weight.</p>";
+
+            return `${header}
+                    ${status}
+                    <details class="breakdown" id="breakdown-${subject.id}">
+                        <summary>View assessment breakdown</summary>
+                        <p>Already earned <strong>${plan.completed_contribution}%</strong> · Maximum possible <strong>${plan.maximum_possible}%</strong></p>
+                        ${plan.assessments.length > 1 ? `<p class="muted">Each row assumes you score ${pendingScore}% on every other pending assessment. Change that estimate in Settings.</p>` : ""}
+                        ${tableHtml}
+                    </details>
+                </section>`;
+        }
 
         const subjectCardsHtml = subjects.length
             ? subjects
@@ -789,9 +839,6 @@
                                       .join("")
                                 : "<p>No assessments added.</p>") +
                             `
-                <details class="input-help" id="marks-help-${subject.id}"><summary>Marks entry help</summary>
-                    <p>Enter 15 and 20 in the two boxes, or type 15/20 for 75%. For a percentage, leave Total marks blank. For a pending assessment, enter only the total.</p>
-                </details>
                 <form action="/add-assessment/${subject.id}" method="POST" class="form-row">
                     <label class="grow">New assessment<input name="assessment" placeholder="Assessment name" required></label>
                     <button class="secondary-button" aria-label="+ Add Assessment for ${escapeHtml(subject.name)}">+ Add Assessment</button>
@@ -812,67 +859,23 @@
                 <form action="/delete-subject/${subject.id}" method="POST"><button class="delete-button" aria-label="Delete Subject for ${escapeHtml(subject.name)}">Delete Subject</button></form>
             </div>
             </details>
-            ${isCounted ? `<p class="muted">Total weight: ${totalWeight}% / 100%</p>` : ""}
+            ${isCounted ? `${renderPlanner(subject)}
+                <div class="help-heading marks-heading">
+                    <h3>Assessments</h3>
+                    <details class="hint" id="marks-help-${subject.id}">
+                        <summary>How to enter marks</summary>
+                        <div class="bubble">
+                            <p>For <strong>15 out of 20</strong>, enter <strong>15</strong> in Score or marks and <strong>20</strong> in Total marks. You can also type <strong>15/20</strong>. Save the row to see 75%.</p>
+                            <p>For a percentage, leave Total marks blank. For a pending exam, save only its total to see the marks you need. A score of zero counts as completed.</p>
+                        </div>
+                    </details>
+                </div>
+                <p class="muted">Total weight: ${totalWeight}% / 100%</p>` : ""}
             ${assessmentsHtml}
         </details>`;
                   })
                   .join("")
             : '<div class="empty-state">Add a semester or create a subject to get started.</div>';
-
-        const countedSubjects = subjects.filter(s => s.is_cgpa_counted !== false);
-        const targetsHtml = countedSubjects.length
-            ? countedSubjects
-                  .map(subject => {
-                      const plan = plans[subject.id];
-                      let bodyHtml;
-                      if (plan.error) {
-                          bodyHtml = `<p class="inline-error">${escapeHtml(plan.error)} <a href="#subjects" data-tab="subjects">Check assessments</a>.</p>`;
-                      } else {
-                          let statusHtml;
-                          if (plan.status === "achieved") {
-                              statusHtml = '<p class="success-text">Target already achieved.</p>';
-                          } else if (plan.status === "impossible") {
-                              statusHtml = '<p class="inline-error">Target is mathematically unreachable.</p>';
-                          } else {
-                              statusHtml = `<p>Required average on remaining assessments: <strong>${plan.required_marks}%</strong></p>`;
-                          }
-
-                          const tableHtml =
-                              plan.assessments && plan.assessments.length
-                                  ? `<div class="table-wrap"><table><caption>Marks needed in each pending assessment</caption><thead><tr><th scope="col">Assessment</th><th scope="col">Goal %</th><th scope="col">Marks</th></tr></thead><tbody>
-                                    ${plan.assessments
-                                        .map(row => {
-                                            if (row.possible) {
-                                                const marksText = row.total
-                                                    ? `${row.marks} / ${row.total}`
-                                                    : `<a href="#assessment-${subject.id}-${row.id}" data-tab="subjects" data-total-for="assessment-${subject.id}-${row.id}" aria-label="Add total marks for ${escapeHtml(row.name)} in ${escapeHtml(subject.name)}">Add total</a>`;
-                                                return `<tr><td>${escapeHtml(row.name)}</td><td>${row.percentage}%</td><td>${marksText}</td></tr>`;
-                                            }
-                                            return `<tr><td>${escapeHtml(row.name)}</td><td colspan="2">Not possible with the other pending scores at ${pendingScore}%</td></tr>`;
-                                        })
-                                        .join("")}
-                                    </tbody></table></div>`
-                                  : "<p>No pending assessments with a positive weight.</p>";
-
-                          bodyHtml = `
-                <div class="stats"><p>Target<strong>${plan.target}%</strong></p><p>Already earned<strong>${plan.completed_contribution}%</strong></p><p>Maximum possible<strong>${plan.maximum_possible}%</strong></p></div>
-                ${statusHtml}
-                ${tableHtml}`;
-                      }
-
-                      return `
-        <article class="card" id="target-${subject.id}">
-            <h3>${escapeHtml(subject.name)}</h3>
-            <form action="/subject-target/${subject.id}" method="POST" class="form-row">
-                <label>Your target percentage<input type="number" inputmode="decimal" name="target" min="0" max="100" step="0.01" value="${subject.target !== undefined && subject.target !== null ? escapeHtml(subject.target) : ""}" placeholder="Default: ${escapeHtml(target)}"></label>
-                <button class="primary-button" aria-label="Update target for ${escapeHtml(subject.name)}">Update target</button>
-                <span class="muted">Blank uses the default of ${escapeHtml(target)}%.</span>
-            </form>
-            ${bodyHtml}
-        </article>`;
-                  })
-                  .join("")
-            : '<div class="empty-state">Add a GPA-counted subject to plan your marks.</div>';
 
         let gpaContentHtml;
         if (summary && results && Object.keys(results).length > 0) {
@@ -938,7 +941,6 @@
     </header>
     <nav class="menu" aria-label="Calculator menus">
         <a href="#subjects" data-tab="subjects">Subjects &amp; marks</a>
-        <a href="#targets" data-tab="targets">Target planner</a>
         <a href="#gpa" data-tab="gpa">GPA calculator</a>
         <a href="#settings" data-tab="settings">Settings</a>
     </nav>
@@ -981,14 +983,6 @@
             </form>
         </details>
         ${subjectCardsHtml}
-    </section>
-
-    <section id="targets" data-panel aria-labelledby="targets-heading">
-        <div class="panel-heading"><h2 id="targets-heading">Target planner</h2></div>
-        <details class="input-help" id="planner-help"><summary>How estimates work</summary>
-            <p>Each assessment uses the expected pending score from Settings for the other unfinished assessments. Rows are separate scenarios. Use the required average for a shared score across all pending assessments.</p>
-        </details>
-        ${targetsHtml}
     </section>
 
     <section id="gpa" data-panel aria-labelledby="gpa-heading">
@@ -1212,7 +1206,7 @@
                 const details = new Map(
                     [...document.querySelectorAll("details")].map(detail => [detail.id, detail.open])
                 );
-                const anchor = form.closest(".subject-card, article[id], [data-panel]");
+                const anchor = form.closest(".assessment-row, .subject-card, article[id], [data-panel]");
                 const anchorId = anchor?.id;
                 const anchorTop = anchor?.getBoundingClientRect().top ?? 0;
                 const oldScroll = window.scrollY;
@@ -1235,6 +1229,10 @@
                     if (newCard) newCard.open = true;
                 }
                 restoreDrafts(drafts);
+                if (!outcome.isError && action.startsWith("/subject-target/")) {
+                    const breakdown = document.getElementById("breakdown-" + action.split("/").pop());
+                    if (breakdown) breakdown.open = true;
+                }
 
                 const updatedForm = [...document.forms].find(item => item.getAttribute("action") === focusAction);
                 const focusTarget = focusedName

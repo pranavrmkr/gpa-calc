@@ -17,7 +17,6 @@
     </header>
     <nav class="menu" aria-label="Calculator menus">
         <a href="#subjects" data-tab="subjects">Subjects &amp; marks</a>
-        <a href="#targets" data-tab="targets">Target planner</a>
         <a href="#gpa" data-tab="gpa">GPA calculator</a>
         <a href="#settings" data-tab="settings">Settings</a>
     </nav>
@@ -79,6 +78,52 @@
             {% if not subject.get('is_cgpa_counted', true) %}
                 <p>Non-CGPA activity / Pass / 10 points. This credit is excluded from GPA.</p>
             {% else %}
+                {% set plan = plans[subject.id] %}
+                <section class="planner" id="target-{{ subject.id }}" aria-label="Target planner for {{ subject.name }}">
+                    <div class="help-heading">
+                        <h3>Target planner</h3>
+                        <details class="hint" id="goal-help-{{ subject.id }}">
+                            <summary>How it works</summary>
+                            <div class="bubble">
+                                <p>Enter the final percentage you want for this subject and choose <strong>Update target</strong>. Clear the field and update to use the default of {{ target }}%.</p>
+                                <p>Save each score below. The planner uses the remaining assessment weights to show the average you need. Open the breakdown to check one exam at a time.</p>
+                            </div>
+                        </details>
+                    </div>
+                    <form action="{{ url_for('subject_target', subject_id=subject.id) }}" method="POST" class="goal-form">{{ csrf() }}
+                        <label>Final target (%)<input type="number" inputmode="decimal" name="target" min="0" max="100" step="0.01" value="{{ subject.get('target', '') }}" placeholder="Default {{ target }}%"></label>
+                        <button class="primary-button" aria-label="Update target for {{ subject.name }}">Update target</button>
+                    </form>
+                    <p class="draft-note" role="status">This plan uses saved values. Save your edits to refresh it.</p>
+                    {% if plan.error %}<p class="muted">{{ plan.error }}</p>
+                    {% else %}
+                    {% if plan.status == 'achieved' %}<p class="success-text">You’ve reached your {{ plan.target }}% target.</p>
+                    {% elif plan.status == 'impossible' %}<p class="inline-error">Your {{ plan.target }}% target is out of reach. The highest possible score is <strong>{{ plan.maximum_possible }}%</strong>.</p>
+                    {% else %}<p>For a final score of <strong>{{ plan.target }}%</strong>, you need a weighted average of <strong>{{ plan.required_marks }}%</strong> on the remaining assessments.</p>{% endif %}
+                    <details class="breakdown" id="breakdown-{{ subject.id }}">
+                        <summary>View assessment breakdown</summary>
+                        <p>Already earned <strong>{{ plan.completed_contribution }}%</strong> · Maximum possible <strong>{{ plan.maximum_possible }}%</strong></p>
+                        {% if plan.assessments|length > 1 %}<p class="muted">Each row assumes you score {{ pending_score }}% on every other pending assessment. Change that estimate in Settings.</p>{% endif %}
+                        {% if plan.assessments %}
+                        <div class="table-wrap"><table><caption>Marks needed in each pending assessment</caption><thead><tr><th scope="col">Assessment</th><th scope="col">Goal %</th><th scope="col">Marks</th></tr></thead><tbody>
+                            {% for row in plan.assessments %}<tr><td>{{ row.name }}</td>
+                            {% if row.possible %}<td>{{ row.percentage }}%</td><td>{% if row.total %}{{ row.marks }} / {{ row.total }}{% else %}<a href="#assessment-{{ subject.id }}-{{ row.id }}" data-tab="subjects" data-total-for="assessment-{{ subject.id }}-{{ row.id }}" aria-label="Add total marks for {{ row.name }} in {{ subject.name }}">Add total</a>{% endif %}</td>
+                            {% else %}<td colspan="2">Not possible with the other pending scores at {{ pending_score }}%</td>{% endif %}</tr>{% endfor %}
+                        </tbody></table></div>
+                        {% else %}<p>No pending assessments with a positive weight.</p>{% endif %}
+                    </details>
+                    {% endif %}
+                </section>
+                <div class="help-heading marks-heading">
+                    <h3>Assessments</h3>
+                    <details class="hint" id="marks-help-{{ subject.id }}">
+                        <summary>How to enter marks</summary>
+                        <div class="bubble">
+                            <p>For <strong>15 out of 20</strong>, enter <strong>15</strong> in Score or marks and <strong>20</strong> in Total marks. You can also type <strong>15/20</strong>. Save the row to see 75%.</p>
+                            <p>For a percentage, leave Total marks blank. For a pending exam, save only its total to see the marks you need. A score of zero counts as completed.</p>
+                        </div>
+                    </details>
+                </div>
                 <p class="muted">Total weight: {{ subject.assessments | sum(attribute='weight') | round(2) }}% / 100%</p>
                 {% for assessment in subject.assessments %}
                 <div class="assessment-row" role="group" aria-label="{{ assessment.name }} in {{ subject.name }}" id="assessment-{{ subject.id }}-{{ assessment.id }}">
@@ -93,9 +138,6 @@
                     <form action="{{ url_for('delete_assessment', subject_id=subject.id, assessment_id=assessment.id) }}" method="POST">{{ csrf() }}<button class="delete-button" aria-label="Delete {{ assessment.name }} in {{ subject.name }}">Delete</button></form>
                 </div>
                 {% else %}<p>No assessments added.</p>{% endfor %}
-                <details class="input-help" id="marks-help-{{ subject.id }}"><summary>Marks entry help</summary>
-                    <p>Enter 15 and 20 in the two boxes, or type 15/20 for 75%. For a percentage, leave Total marks blank. For a pending assessment, enter only the total.</p>
-                </details>
                 <form action="{{ url_for('add_assessment', subject_id=subject.id) }}" method="POST" class="form-row">{{ csrf() }}
                     <label class="grow">New assessment<input name="assessment" placeholder="Assessment name" required></label>
                     <button class="secondary-button" aria-label="+ Add Assessment for {{ subject.name }}">+ Add Assessment</button>
@@ -103,38 +145,6 @@
             {% endif %}
         </details>
         {% else %}<div class="empty-state">Add a semester or create a subject to get started.</div>{% endfor %}
-    </section>
-
-    <section id="targets" data-panel aria-labelledby="targets-heading">
-        <div class="panel-heading"><h2 id="targets-heading">Target planner</h2></div>
-        <details class="input-help" id="planner-help"><summary>How estimates work</summary>
-            <p>Each assessment uses the expected pending score from Settings for the other unfinished assessments. Rows are separate scenarios. Use the required average for a shared score across all pending assessments.</p>
-        </details>
-        {% for subject in subjects if subject.get('is_cgpa_counted', true) %}
-        {% set plan = plans.get(subject.id) %}
-        <article class="card" id="target-{{ subject.id }}">
-            <h3>{{ subject.name }}</h3>
-            <form action="{{ url_for('subject_target', subject_id=subject.id) }}" method="POST" class="form-row">{{ csrf() }}
-                <label>Your target percentage<input type="number" inputmode="decimal" name="target" min="0" max="100" step="0.01" value="{{ subject.get('target', '') }}" placeholder="Default: {{ target }}"></label>
-                <button class="primary-button" aria-label="Update target for {{ subject.name }}">Update target</button>
-                <span class="muted">Blank uses the default of {{ target }}%.</span>
-            </form>
-            {% if plan.error %}<p class="inline-error">{{ plan.error }} <a href="#subjects" data-tab="subjects">Check assessments</a>.</p>
-            {% else %}
-                <div class="stats"><p>Target<strong>{{ plan.target }}%</strong></p><p>Already earned<strong>{{ plan.completed_contribution }}%</strong></p><p>Maximum possible<strong>{{ plan.maximum_possible }}%</strong></p></div>
-                {% if plan.status == 'achieved' %}<p class="success-text">Target already achieved.</p>
-                {% elif plan.status == 'impossible' %}<p class="inline-error">Target is mathematically unreachable.</p>
-                {% else %}<p>Required average on remaining assessments: <strong>{{ plan.required_marks }}%</strong></p>{% endif %}
-                {% if plan.assessments %}
-                <div class="table-wrap"><table><caption>Marks needed in each pending assessment</caption><thead><tr><th scope="col">Assessment</th><th scope="col">Goal %</th><th scope="col">Marks</th></tr></thead><tbody>
-                    {% for row in plan.assessments %}<tr><td>{{ row.name }}</td>
-                    {% if row.possible %}<td>{{ row.percentage }}%</td><td>{% if row.total %}{{ row.marks }} / {{ row.total }}{% else %}<a href="#assessment-{{ subject.id }}-{{ row.id }}" data-tab="subjects" data-total-for="assessment-{{ subject.id }}-{{ row.id }}" aria-label="Add total marks for {{ row.name }} in {{ subject.name }}">Add total</a>{% endif %}</td>
-                    {% else %}<td colspan="2">Not possible with the other pending scores at {{ pending_score }}%</td>{% endif %}</tr>{% endfor %}
-                </tbody></table></div>
-                {% else %}<p>No pending assessments with a positive weight.</p>{% endif %}
-            {% endif %}
-        </article>
-        {% else %}<div class="empty-state">Add a GPA-counted subject to plan your marks.</div>{% endfor %}
     </section>
 
     <section id="gpa" data-panel aria-labelledby="gpa-heading">

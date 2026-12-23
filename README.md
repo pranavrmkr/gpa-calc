@@ -64,10 +64,10 @@ The supplied specification defines grade points but does not provide percentage 
 
 Default subject target: **81%**. Default target GPA: **9**. The initial pending-score projection is **81%**, which maps to A+ / 9 points. Saved custom settings and individual subject targets take precedence.
 
-The interface uses a compact title and four menus. Subject editing and longer input help sit in expandable sections. The footer credits Pranav Ramkumar.
+The calculator has three tabs. Open a subject in **Subjects & marks** to see its target planner and assessments. Select **How it works** or **How to enter marks** for help.
 
 - **Subjects & marks**: load a semester preset, add or edit subjects, and enter assessment scores. Open a subject card to work on it. Scores accept percentages or earned/total marks: `18/20` and `90` both mean 90%. Decimal marks such as `14.5/20` work too. Fractions keep their original entry for editing and show the converted percentage after saving. Leave pending scores blank; 0 counts as completed. Assessment weights within a subject must total 100%.
-- **Target planner**: set a final percentage separately for each subject. Blank targets use the default target from Settings. Saving a target immediately updates its plan; it also applies to GPA results and CSV exports.
+  - Enter a **Final target (%)** and choose **Update target** to see the required weighted average and open the assessment breakdown. Clear the field and update to restore the default from Settings. The plan uses saved marks and updates when you save an assessment. Targets also apply to GPA results and CSV exports.
 - **GPA calculator**: choose **Calculate GPA** after saving your marks to see actual and projected GPA and subject grades. **Download CSV** exports the results.
 - **Settings**: set the default subject target, expected score on pending assessments, target semester GPA, and grade bands. Clear saved data here when you want a fresh semester.
 
@@ -79,7 +79,7 @@ Save every form before calculating; unsaved input is not included. Changes inval
 
 In **Subjects & marks**, enter an optional **Total marks** for a pending assessment, such as 20 or 50, then save the row. An entry such as `14/20` also records the total automatically. Enter 15 in **Score or marks** and 20 in **Total marks** to save 75%. Leave the total blank to enter a percentage. A fraction supplies its own total. For older entries saved as percentages with a separate total, check the values before saving again.
 
-The **Target planner** shows each subject's required average across its pending assessments, plus the required percentage and marks for each individual pending assessment. For example, a required 70% on an assessment out of 20 is shown as `14 / 20`.
+Inside each graded subject, the **Target planner** shows the required average across its pending assessments, plus the required percentage and marks for each individual pending assessment. For example, a required 70% on an assessment out of 20 is shown as `14 / 20`.
 
 Each individual estimate assumes the expected pending score from Settings on all the *other* pending assessments. These rows are separate scenarios, not a combined set of marks to achieve together. Use the required average if you want the same percentage across all pending assessments. An estimate can be unreachable under the chosen assumptions even when a different combination of scores could reach the subject target.
 

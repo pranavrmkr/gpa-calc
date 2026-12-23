@@ -15,7 +15,7 @@ function environment({ error = null, fail = false, wait = null } = {}) {
         removeAttribute(k) { delete this.attributes[k]; }, focus() { document.activeElement = this; },
     }, props);
     function page(saved = false) {
-        const panels = ["subjects", "targets", "gpa", "settings"].map(id => element({ id }));
+        const panels = ["subjects", "gpa", "settings"].map(id => element({ id }));
         const links = panels.map(panel => element({ dataset: { tab: panel.id } }));
         const detail = element({ id: "subject-1", open: !saved,
             getBoundingClientRect() { return { top: saved ? -240 : -250 }; } });
@@ -65,7 +65,7 @@ function environment({ error = null, fail = false, wait = null } = {}) {
         },
     };
     const window = { scrollY: 600, addEventListener() {}, scrollTo(options) { this.scrollY = options.top; } };
-    const context = vm.createContext({ document, window, location: { hash: "#targets" },
+    const context = vm.createContext({ document, window, location: { hash: "#gpa" },
         history: { replaceState() {} },
         FormData: class { constructor(form) { this.values = form.elements.filter(f => f.name && !f.disabled).map(f => [f.name, f.value]); } },
         DOMParser: class { parseFromString() { return { getElementById: () => next.root }; } },
@@ -94,7 +94,7 @@ test("save updates in place and keeps the tab, scroll, open card and another for
     assert.equal(env.next.forms[0].elements[0].value, "70");
     assert.equal(env.next.forms[1].elements[0].value, "14/20");
     assert.equal(env.next.forms[1].elements[0].dataset.dirty, "true");
-    assert.equal(env.next.panels.find(panel => !panel.hidden).id, "targets");
+    assert.equal(env.next.panels.find(panel => !panel.hidden).id, "gpa");
     assert.equal(env.next.detail.open, true);
     assert.equal(env.window.scrollY, 610);
     assert.equal(env.status.textContent, "Saved.");
@@ -137,7 +137,7 @@ test("delete removes a row without leaving the current menu or losing drafts", a
     await env.submit();
     assert.equal(env.next.forms.length, 1);
     assert.equal(env.next.forms[0].elements[0].value, "14/20");
-    assert.equal(env.next.panels.find(panel => !panel.hidden).id, "targets");
+    assert.equal(env.next.panels.find(panel => !panel.hidden).id, "gpa");
     assert.equal(env.status.textContent, "Deleted.");
 });
 

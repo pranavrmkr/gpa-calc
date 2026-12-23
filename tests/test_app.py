@@ -357,13 +357,16 @@ def test_fraction_remembers_total_for_planning(client):
         assert session["subjects"][0]["assessments"][1]["max_marks"] == 50
 
 
-def test_target_menu_shows_needed_marks_without_calculating_gpa(client):
+def test_subject_planner_shows_needed_marks_without_calculating_gpa(client):
     seed_subject(client)
     client.post("/update-assessment/1/2", data={"weight": "60", "score": "", "max_marks": "50"})
     response = client.post("/subject-target/1", data={"target": "70"}, follow_redirects=True)
     assert b"33.34 / 50.0" in response.data
     assert b"Marks needed in each pending assessment" in response.data
-    for menu in (b"subjects", b"targets", b"gpa", b"settings"):
+    assert b'data-tab="targets"' not in response.data
+    assert b'aria-label="Target planner for Math"' in response.data
+    assert b'How to enter marks' in response.data
+    for menu in (b"subjects", b"gpa", b"settings"):
         assert b'data-tab="' + menu + b'"' in response.data
     assert client.get("/static/js/app.js").status_code == 200
 
@@ -524,3 +527,17 @@ def test_accessible_assessment_controls_and_planner_link(client):
     assert 'name="score" inputmode="decimal"' in html
     assert 'data-total-for="assessment-1-2"' in html
     assert 'data-total-for="assessment-1-1"' not in html
+
+
+def test_planner_inside_graded_subject_tracks_saved_marks(client):
+    client.post("/semester-1")
+    client.post("/subject-target/1", data={"target": "85"})
+    response = client.post("/update-assessment/1/1", data={
+        "weight": "10", "score": "15", "max_marks": "20"}, follow_redirects=True)
+    html = response.get_data(as_text=True)
+    first = html.split('id="subject-1"', 1)[1].split('id="subject-2"', 1)[0]
+    assert 'id="target-1"' in first and 'id="breakdown-1"' in first
+    assert "86.11%" in first
+    assert 'id="goal-help-1"' in first and 'id="marks-help-1"' in first
+    assert 'id="target-8"' not in html
+    assert 'id="targets"' not in html

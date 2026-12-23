@@ -124,7 +124,7 @@ document.addEventListener("submit", async event => {
         const error = next.querySelector(".error-card")?.textContent.trim();
         const activeTab = document.querySelector(".menu [aria-selected='true']")?.dataset.tab || "subjects";
         const details = new Map([...document.querySelectorAll("details")].map(detail => [detail.id, detail.open]));
-        const anchor = form.closest(".subject-card, article[id], [data-panel]");
+        const anchor = form.closest(".assessment-row, .subject-card, article[id], [data-panel]");
         const anchorId = anchor?.id;
         const anchorTop = anchor?.getBoundingClientRect().top;
         const oldScroll = window.scrollY;
@@ -139,6 +139,10 @@ document.addEventListener("submit", async event => {
             if (!reset && details.has(detail.id)) detail.open = details.get(detail.id);
         }
         restoreDrafts(drafts);
+        if (!error && action.startsWith("/subject-target/")) {
+            const breakdown = document.getElementById("breakdown-" + action.split("/").pop());
+            if (breakdown) breakdown.open = true;
+        }
         activateTab(activeTab);
         const updatedForm = [...document.forms].find(item => item.getAttribute("action") === focusAction);
         const focusTarget = focusedName ? updatedForm?.elements.namedItem(focusedName) : updatedForm?.querySelector("button");
